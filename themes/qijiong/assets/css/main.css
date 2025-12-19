@@ -9,7 +9,7 @@
     --pad: clamp(14px, 3.2vw, 40px);
     --max: 1080px;
 
-    --topbarH: 64px;               /* 顶部更大气：可改 76~96 */
+    --topbarH: 64px;               /* 你已经改成 64，这里保留 */
 }
 
 *{ box-sizing:border-box; }
@@ -30,7 +30,7 @@ body{
     inset: 0;
     border: var(--frame) solid var(--accent);
     background: var(--paper);
-    overflow: hidden;
+    overflow: hidden; /* prevent body scroll */
 }
 
 .frame-scroll{
@@ -40,10 +40,13 @@ body{
     padding: 0;
 
     /* hide scrollbar but keep scroll */
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    -ms-overflow-style: none;      /* IE/old Edge */
+    scrollbar-width: none;         /* Firefox */
 }
-.frame-scroll::-webkit-scrollbar{ width:0; height:0; }
+.frame-scroll::-webkit-scrollbar{
+    width: 0;
+    height: 0;
+}
 
 /* Page content width */
 .page{
@@ -53,7 +56,7 @@ body{
 }
 
 /* ============================
-   Topbar: flush to border, tall, truly centered
+   Topbar: flush to border, centered
 ============================ */
 .topbar{
     position: sticky;
@@ -63,13 +66,10 @@ body{
     height: var(--topbarH);
     background: var(--paper);
 
-    /* ✅ 关键：topbar 自己做 flex 居中，而不是靠 padding 猜 */
     display: flex;
     align-items: center;
 
-    /* ✅ 贴边框：只给左右 padding，不给上下 padding */
     padding: 0 var(--pad);
-
     border-bottom: 1px solid rgba(0,0,0,.18);
 }
 
@@ -79,15 +79,15 @@ body{
     margin: 0 auto;
 
     display: flex;
-    align-items: center;          /* ✅ 子元素也居中 */
+    align-items: center;
     justify-content: space-between;
     gap: 18px;
 }
 
-/* Signature: bold + centered baseline */
+/* Signature */
 .signature{
-    display: flex;
-    align-items: center;          /* ✅ 解决你说的“看起来不居中” */
+    display:flex;
+    align-items:center;
     height: 100%;
 
     color: var(--accent);
@@ -114,7 +114,7 @@ body{
 /* Desktop nav */
 .nav{
     display: flex;
-    align-items: center;          /* ✅ 垂直居中 */
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -123,7 +123,7 @@ body{
 .nav-item{
     color: var(--accent);
     font-size: 13px;
-    font-weight: 600;             /* ✅ 默认不加粗 */
+    font-weight: 600;             /* default not bold */
     text-decoration: none;
     letter-spacing: .02em;
     line-height: 1;
@@ -134,17 +134,17 @@ body{
     text-underline-offset: 3px;
 }
 .nav-item.is-active{
-    font-weight: 900;             /* ✅ 当前页加粗 */
+    font-weight: 900;             /* active bold */
 }
 
 /* Mobile toggle */
 .nav-toggle{ display:none; }
 
-/* Burger (desktop hidden) */
+/* Burger */
 .nav-burger{
-    display: none;
-    width: 50px;
-    height: 30px;
+    display: none;                /* shown in mobile */
+    width: 46px;
+    height: 30px;                 /* 你说你改成 30，这里保留 */
     border: 2px solid var(--accent);
     background: transparent;
     cursor: pointer;
@@ -161,13 +161,13 @@ body{
     background: var(--accent);
 }
 
-/* Overlay (click outside to close) */
+/* Overlay for closing menu on mobile */
 .nav-overlay{
-    display: none;
+    display:none;
 }
 
 /* ============================
-   Hero + sections (保持你当前 editorial 风格)
+   Hero (editorial style)
 ============================ */
 .hero{ padding: 18px 0 18px; }
 
@@ -208,7 +208,9 @@ body{
     color: #2a2d31;
 }
 
-/* Sections */
+/* ============================
+   Sections
+============================ */
 .section{ padding: 18px 0; }
 .section-head{ margin-bottom: 10px; }
 .section-title{
@@ -219,7 +221,9 @@ body{
     color: var(--muted);
 }
 
-/* News */
+/* ============================
+   News
+============================ */
 .news{ border-top: 2px solid #000; }
 .news-item{
     display: grid;
@@ -235,21 +239,14 @@ body{
     color: var(--fg);
     text-decoration: none;
 }
-.news-link:hover{ text-decoration: underline; text-underline-offset: 3px; }
-
-/* Calendar placeholder */
-.calendar{ border-top: 2px solid #000; padding-top: 12px; }
-.calendar-meta{ font-size: 12px; color: var(--muted); }
-.calendar-placeholder{
-    margin-top: 10px;
-    padding: 16px;
-    border: 2px solid var(--accent);
-    min-height: 140px;
-    display: flex;
-    align-items: center;
+.news-link:hover{
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-/* Generic block placeholder */
+/* ============================
+   Generic block
+============================ */
 .block{ border-top: 2px solid #000; padding-top: 12px; }
 .block-kicker{
     color: var(--accent);
@@ -260,7 +257,9 @@ body{
 }
 .block-body{ margin-top: 8px; color: var(--muted); line-height: 1.65; }
 
-/* Footer spacing (不贴边框) */
+/* ============================
+   Footer (not flush to border)
+============================ */
 .footer{ padding: 22px 0 10px; }
 .footer-inner{
     max-width: var(--max);
@@ -272,70 +271,7 @@ body{
 .muted{ color: var(--muted); font-size: 12px; }
 
 /* ============================
-   Responsive: full-width panel menu
-============================ */
-@media (max-width: 900px){
-    .signature{ max-width: 62%; }
-
-    /* show burger */
-    .nav-burger{ display: inline-flex; }
-
-    /* hide inline nav by default */
-    .nav{
-        display: none;
-    }
-
-    /* overlay appears when open:
-       cover content area below topbar; click to close */
-    .nav-toggle:checked ~ .nav-overlay{
-        display: block;
-        position: fixed;
-        left: var(--frame);
-        right: var(--frame);
-        top: calc(var(--frame) + var(--topbarH));
-        bottom: var(--frame);
-        background: transparent;
-        z-index: 40;
-    }
-
-    /* full-width panel menu */
-    .nav-toggle:checked ~ .nav{
-        display: flex;
-        position: fixed;
-
-        /* ✅ full width inside purple frame */
-        left: var(--frame);
-        right: var(--frame);
-
-        /* ✅ just below topbar (inside frame) */
-        top: calc(var(--frame) + var(--topbarH));
-
-        background: var(--paper);
-        z-index: 50;
-
-        /* panel styling */
-        border-bottom: 2px solid var(--accent);
-        padding: 18px var(--pad);
-
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-    .nav-item{
-        font-size: 14px;
-        padding: 6px 0;
-    }
-
-    .news-item{
-        grid-template-columns: 1fr;
-        gap: 6px;
-    }
-}
-
-/* ============================
    Calendar (Month grid + Day panel)
-   Editorial style: black lines + purple accents
 ============================ */
 .cal{
     border-top: 2px solid #000;
@@ -349,6 +285,12 @@ body{
     justify-content:space-between;
     gap: 12px;
     padding: 8px 0 10px;
+}
+
+.cal-titlewrap{
+    display:flex;
+    align-items:baseline;
+    gap: 10px;
 }
 
 .cal-title{
@@ -371,6 +313,21 @@ body{
     background: rgba(106,44,255,.08);
 }
 
+/* tz toggle */
+.tz-btn{
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    height: 28px;
+    padding: 0 10px;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 12px;
+}
+.tz-btn:hover{
+    background: rgba(106,44,255,.08);
+}
+
 /* Day-of-week row */
 .cal-dow{
     display:grid;
@@ -390,7 +347,7 @@ body{
 .cal-grid{
     display:grid;
     grid-template-columns: repeat(7, 1fr);
-    grid-auto-rows: 86px; /* 控制高度：想更“气派”就加大 */
+    grid-auto-rows: 86px;
     border-bottom: 1px solid rgba(0,0,0,.18);
 }
 
@@ -415,14 +372,15 @@ body{
     color: rgba(15,15,16,.35);
 }
 
+/* Today vs Selected (distinct) */
 .cal-cell.is-today{
-    outline: 2px solid var(--accent);
+    outline: 2px solid rgba(106,44,255,.55);
     outline-offset: -2px;
 }
-
 .cal-cell.is-selected{
     outline: 3px solid var(--accent);
     outline-offset: -3px;
+    background: rgba(106,44,255,.08);
 }
 
 /* event dots */
@@ -462,6 +420,27 @@ body{
     font-size: 16px;
 }
 
+.day-panel-actions{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+}
+
+.day-mode{
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    height: 34px;
+    padding: 0 10px;
+    cursor: pointer;
+    font-weight: 900;
+    letter-spacing: .02em;
+}
+.day-mode.is-on{
+    background: var(--accent);
+    color: #fff;
+}
+
 .day-panel-close{
     border: 2px solid var(--accent);
     background: transparent;
@@ -483,6 +462,60 @@ body{
     margin-bottom: 12px;
 }
 
+/* Event details (方案A) */
+.evt-details{
+    border: 2px solid var(--accent);
+    padding: 12px 12px;
+    margin: 10px 0 14px;
+}
+.evt-details-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 10px;
+}
+.evt-details-title{
+    font-weight: 900;
+    font-size: 14px;
+}
+.evt-details-close{
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    width: 38px;
+    height: 34px;
+    cursor:pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+.evt-details-meta{
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.evt-details-desc{
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.evt-details-links{
+    margin-top: 10px;
+}
+.evt-linkbtn{
+    display:inline-flex;
+    align-items:center;
+    gap: 6px;
+    border: 2px solid #000;
+    padding: 6px 10px;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--fg);
+}
+.evt-linkbtn:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* Timeline layout */
 .day-timeline{
     display:grid;
@@ -492,34 +525,25 @@ body{
     padding-bottom: 6px;
 }
 
+/* time column container (JS injects absolute labels) */
 .day-timecol{
     border-top: 1px solid rgba(0,0,0,.18);
+    position: relative;
 }
 
-.day-timecol .t{
-    height: 48px; /* 1小时高度；30分钟一格=24px（见 JS） */
-    display:flex;
-    align-items:flex-start;
-    justify-content:flex-start;
-    padding-top: 6px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
+/* track: JS sets height (fit window / full day) */
 .day-track{
     position: relative;
-    height: calc(24 * 48px); /* 24小时 */
     border: 2px solid #000;
     overflow: hidden;
 }
 
+/* grid lines */
 .day-gridlines{
     position:absolute;
     inset:0;
     pointer-events:none;
 }
-
-/* 30分钟一条线：JS 会插入 48*24/24? 这里用背景线也可，但我们用 JS 插入更精准 */
 .day-gridlines .hl{
     position:absolute;
     left:0; right:0;
@@ -545,6 +569,31 @@ body{
     font-size: 13px;
     line-height: 1.2;
     background: #fff;
+    cursor: pointer;
+}
+.evt .evt-title{
+    font-weight: 900;
+}
+.evt .evt-meta{
+    margin-top: 6px;
+    color: rgba(15,15,16,.55);
+    font-size: 12px;
+}
+
+.evt-icon{
+    position:absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 11px;
+    font-weight: 900;
+    opacity: .85;
 }
 
 .evt.public{
@@ -555,18 +604,65 @@ body{
     border-color: rgba(15,15,16,.25);
     background: rgba(15,15,16,.03);
     color: rgba(15,15,16,.55);
+    cursor: default; /* private 默认不点击出详情 */
 }
 
-.evt .evt-title{
-    font-weight: 900;
-}
-.evt.private .evt-title{
-    font-weight: 800;
-}
+/* ============================
+   Responsive + mobile nav full-width panel
+============================ */
+@media (max-width: 900px){
+    .signature{ max-width: 62%; }
 
-/* Slightly smaller calendar cells on small screens */
-@media (max-width: 720px){
+    /* show burger */
+    .nav-burger{ display: inline-flex; }
+
+    /* hide inline nav */
+    .nav{ display: none; }
+
+    /* overlay: click outside to close */
+    .nav-toggle:checked ~ .nav-overlay{
+        display:block;
+        position: fixed;
+        left: var(--frame);
+        right: var(--frame);
+        top: calc(var(--frame) + var(--topbarH));
+        bottom: var(--frame);
+        background: transparent;
+        z-index: 40;
+    }
+
+    /* menu panel */
+    .nav-toggle:checked ~ .nav{
+        display:flex;
+        position: fixed;
+        left: var(--frame);
+        right: var(--frame);
+        top: calc(var(--frame) + var(--topbarH));
+
+        background: var(--paper);
+        z-index: 50;
+
+        border-bottom: 2px solid var(--accent);
+        padding: 18px var(--pad);
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .nav-item{
+        font-size: 14px;
+        padding: 6px 0;
+    }
+
+    /* calendar cell sizes */
     .cal-grid{ grid-auto-rows: 74px; }
     .day-timeline{ grid-template-columns: 62px 1fr; }
     .evt{ left: 8px; right: 8px; }
+
+    /* news */
+    .news-item{
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
 }
