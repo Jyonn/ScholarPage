@@ -1,0 +1,7 @@
+baseURL = "http://localhost:1313/"
+languageCode = "zh-cn"
+title = "Qijiong Liu"
+theme = "qijiong"
+
+[params]
+description = "Personal academic website"

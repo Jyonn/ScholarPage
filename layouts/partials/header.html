@@ -1,0 +1,29 @@
+{{ $nav := .Site.Data.nav }}
+{{ $sig := or $nav.brand.signature $nav.brand.tagline }}
+{{ $path := .RelPermalink }}
+
+<header class="topbar" role="banner">
+    <div class="topbar-inner">
+        <div class="signature">
+            {{ with $sig }}{{ . }}{{ end }}
+        </div>
+
+        <div class="nav-wrap">
+            <input id="nav-toggle" class="nav-toggle" type="checkbox" />
+
+            <label for="nav-toggle" class="nav-burger" aria-label="Open menu" title="Menu">
+                <span></span><span></span><span></span>
+            </label>
+
+            <!-- click outside to close -->
+            <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+            <nav class="nav" aria-label="Primary">
+                {{ range $nav.menu }}
+                {{ $isActive := or (eq .url $path) (and (ne .url "/") (strings.HasPrefix $path .url)) }}
+                <a class="nav-item {{ if $isActive }}is-active{{ end }}" href="{{ .url }}">{{ .label }}</a>
+                {{ end }}
+            </nav>
+        </div>
+    </div>
+</header>

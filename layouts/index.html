@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $home := .Site.Data.home }}
+
+<section class="hero">
+    <div class="hero-row">
+        <div class="hero-left">
+            <div class="identity">
+                {{ with $home.hero.avatar }}
+                <img class="avatar" src="{{ . }}" alt="avatar">
+                {{ end }}
+
+                <div class="identity-text">
+                    <div class="identity-name">{{ $home.hero.name }}</div>
+                    <div class="identity-aff">
+                        {{ $home.hero.title }} @ {{ $home.hero.affiliation }}
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="hero-title">
+                {{ $home.hero.title }}
+            </h1>
+
+            <p class="hero-intro">
+                {{ $home.hero.intro }}
+            </p>
+        </div>
+    </div>
+</section>
+
+{{ range $home.sections }}
+{{ partial "section.html" (dict "ctx" $ "sec" .) }}
+{{ end }}
+
+{{ end }}

@@ -1,0 +1,63 @@
+{{ $ := .ctx }}
+{{ $sec := .sec }}
+
+<section class="section" id="sec-{{ $sec.key }}">
+    <div class="section-head">
+        <h2 class="section-title">{{ $sec.title }}</h2>
+    </div>
+
+    {{ if eq $sec.key "news" }}
+    {{ $news := $.Site.Data.news.items }}
+    <div class="news">
+        {{ range first $sec.limit $news }}
+        <div class="news-item">
+            <div class="news-date">{{ .date }}</div>
+            <div class="news-text">
+                <a class="news-link" href="{{ .link }}">{{ .title }}</a>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+
+    {{ else if eq $sec.key "calendar" }}
+    <!-- Calendar UI -->
+    <div class="cal" data-week-start="mon" data-api="{{ $sec.api }}">
+        <div class="cal-head">
+            <button class="cal-nav" type="button" data-action="prev" aria-label="Previous month">←</button>
+            <div class="cal-title" aria-live="polite"></div>
+            <button class="cal-nav" type="button" data-action="next" aria-label="Next month">→</button>
+        </div>
+
+        <div class="cal-dow" aria-hidden="true"></div>
+        <div class="cal-grid" role="grid" aria-label="Calendar month grid"></div>
+
+        <!-- Day Panel (inline expand) -->
+        <div class="day-panel" hidden>
+            <div class="day-panel-head">
+                <div class="day-panel-title"></div>
+                <button class="day-panel-close" type="button" aria-label="Close day panel">×</button>
+            </div>
+
+            <div class="day-summary"></div>
+
+            <div class="day-timeline">
+                <div class="day-timecol" aria-hidden="true"></div>
+                <div class="day-track">
+                    <div class="day-gridlines" aria-hidden="true"></div>
+                    <div class="day-events"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ "js/calendar.js" | relURL }}" defer></script>
+
+    {{ else }}
+    <div class="block">
+        <div class="block-kicker">{{ $sec.key }}</div>
+        <div class="block-body">
+            该区块暂时占位。之后我们做 {{ $sec.collection }} 内容集合时，这里会自动展示。
+        </div>
+    </div>
+    {{ end }}
+</section>

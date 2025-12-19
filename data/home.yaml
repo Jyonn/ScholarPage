@@ -1,0 +1,38 @@
+hero:
+  name: "Qijiong Liu"
+  title: "Postdoctoral Fellow"
+  affiliation: "The Hong Kong Polytechnic University"
+
+  avatar: "/images/avatar.jpg"
+
+  intro: >
+    I work on recommender systems and large language models, with a focus on
+    trustworthy generation, evaluation, and long-term memory.
+
+sections:
+  - key: news
+    title: "News"
+    source: "data/news.yaml"
+    limit: 4
+    style: "compact"        # compact | list | card
+
+  - key: calendar
+    title: "Calendar"
+    enabled: true
+    api: "/api/calendar/public"
+
+  - key: featured_blog
+    title: "Featured Writing"
+    collection: "blog"
+    filter:
+      featured: true
+    limit: 3
+    style: "horizontal"
+
+  - key: featured_projects
+    title: "Selected Projects"
+    collection: "projects"
+    filter:
+      featured: true
+    limit: 3
+    style: "card"

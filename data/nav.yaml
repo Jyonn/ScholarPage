@@ -1,0 +1,38 @@
+brand:
+  title: "Qijiong Liu"
+  tagline: "The Hong Kong Polytechnic University"
+  signature: "MAKE YOUR JUICY PLAN THE DAILY DRINK"
+  home_url: "/"
+  logo: "/images/avatar.jpg"
+
+# 顶部主导航
+menu:
+  - key: home
+    label: "Home"
+    url: "/"
+
+  - key: blog
+    label: "Blog"
+    url: "/blog/"
+  - key: projects
+    label: "Projects"
+    url: "/projects/"
+
+  - key: cv
+    label: "Resume"
+    url: "/cv/"
+
+# 右上角/页脚社交链接（用于 icon 区）
+social:
+  - key: email
+    label: "Email"
+    url: "liu@qijiong.work"
+  - key: github
+    label: "GitHub"
+    url: "https://github.com/Jyonn"
+  - key: scholar
+    label: "Google Scholar"
+    url: "https://scholar.google.com/citations?hl=en&user=_Xq5M5AAAAAJ"
+  - key: linkedin
+    label: "LinkedIn"
+    url: "https://www.linkedin.com/in/jyonn/"
