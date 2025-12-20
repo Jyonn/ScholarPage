@@ -18,9 +18,9 @@ menu:
     label: "Projects"
     url: "/projects/"
 
-  - key: cv
+  - key: resume
     label: "Resume"
-    url: "/cv/"
+    url: "/resume/"
 
 # 右上角/页脚社交链接（用于 icon 区）
 social:

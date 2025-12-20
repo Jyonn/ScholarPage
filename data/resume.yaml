@@ -1,0 +1,593 @@
+header:
+  name: "Qijiong Liu"
+  title: "Postdoctoral Fellow"
+  affiliation: "The Hong Kong Polytechnic University"
+  location: "Hong Kong SAR"
+
+positions:
+  - role: "Postdoctoral Fellow"
+    org: "The Hong Kong Polytechnic University"
+    dept: "Department of DSAI"
+    location: "Hong Kong SAR"
+    start: "Nov 2024"
+    end: "present"
+    kind: "fulltime"
+    description: Research on efficient generative recommendation and large language models.
+  - role: "Visiting Scholar"
+    org: "National University of Singapore"
+    dept: "Department of Computing"
+    location: "Singapore"
+    start: "Jul 2023"
+    end: "Jul 2024"
+    kind: "visiting"
+  - role: "Algorithm Intern"
+    org: "Huawei Technologies Co., Ltd."
+    dept: "Noah's Ark Lab"
+    location: "Shenzhen, China"
+    start: "Mar 2024"
+    end: "Aug 2024"
+    kind: "intern"
+#    description: Research on LLM-based recommendation and evaluation.
+  - role: "Algorithm Intern"
+    org: "Huawei Technologies Co., Ltd."
+    dept: "Department of RecSys Platform Development"
+    location: "Nanjing, China"
+    start: "Apr 2022"
+    end: "Aug 2022"
+    kind: "intern"
+#    description: Research on content-based music recommendation.
+  - role: "Algorithm Intern"
+    org: "Huawei Technologies Co., Ltd."
+    dept: "Noah's Ark Lab"
+    location: "Shenzhen, China"
+    start: "Sep 2020"
+    end: "Jan 2021"
+    kind: "intern"
+  - role: "Full-stack Intern"
+    org: "Cisco Systems Co., Ltd."
+    dept: "Cisco AI"
+    location: "San Jose, USA"
+    start: "Aug 2017"
+    end: "Jun 2018"
+    kind: "intern"
+
+education:
+  - degree: "Ph.D."
+    field: "Computing"
+    school: "The Hong Kong Polytechnic University"
+    location: "Hong Kong SAR"
+    start: "Sep 2021"
+    end: "Sep 2024"
+    advisors:
+      - name: "Xiao-Ming Wu"
+        link: "http://www4.comp.polyu.edu.hk/~csxmwu/"
+    thesis:
+      title: "Toward Next-generation AI-Powered Recommender Systems: Exploration of Pretraining and Generative Approaches"
+      link: https://theses.lib.polyu.edu.hk/handle/200/13274
+      award: Thesis Merit Award
+  - degree: "M.E."
+    field: "Computer Science and Technology"
+    school: "Zhejiang University"
+    location: "Hangzhou, China"
+    start: "Sep 2018"
+    end: "Jun 2021"
+    advisors:
+      - name: "Zhou Zhao"
+        link: https://person.zju.edu.cn/zhaozhou
+      - name: "Jun Xiao"
+        link: https://person.zju.edu.cn/junx
+    thesis:
+      title: "面向推荐的RecBERT预训练模型"
+  - degree: "B.E."
+    field: "Software Engineering"
+    school: "Zhejiang University"
+    location: "Hangzhou, China"
+    start: "Sep 2014"
+    end: "Jul 2018"
+    advisors:
+      - name: "Liang Cai"
+        link: https://person.zju.edu.cn/0002380
+      - name: "Debo Dutta"
+        link: https://www.linkedin.com/in/dedutta
+    thesis:
+      title: "基于微服务架构的分布式云存储平台的设计与实现"
+      link: ""
+
+publications:
+  settings:
+    name_style: "given-family"   # given-family | family-given | family-comma-given
+    legend: true                 # 是否显示 † / ✉ 图例（可选）
+    facet_order:
+      rank: [ "CCF-A","CCF-B","CCF-C","CORE A*","CORE A" ]
+      area: [ "RS","IR","NLP","CV","Security" ]
+      presentation: [ "Oral","Spotlight","Poster","Demo", "Tutorial" ]
+    show_labels:
+      presentation: true
+      rank: false
+      first: false
+      selected: false
+    facet_allow:
+      presentation: [ "Oral", "Tutorial" ]
+  items:
+    - title: "Can LLMs Outshine Conventional Recommenders? A Comparative Evaluation"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Lu Fan", "Kun Wang", "Hengchang Hu", "Wei Guo", "Yong Liu", "Xiao-Ming Wu"]
+      venue: "NeurIPS"
+      year: 2025
+      type: "conference"          # conference | journal | preprint | workshop
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://openreview.net/pdf?id=GWonJSceOf
+#        arxiv: https://arxiv.org/abs/2503.05493
+        code: https://github.com/Jyonn/RecBench
+        project: https://recbench.github.io/
+      facets:
+        selected: true
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models", "recommendation", "benchmark"]
+    - title: "ICG: Improving Cover Image Generation via MLLM-based Prompting and Personalized Preference Alignment"
+      authors: ["Zhipeng Bian", "Jieming Zhu", "Qijiong Liu", "Wang Lin", "Guohao Cai", "Zhaocheng Du", "Jiacheng Sun", "Zhou Zhao", "Zhenhua Dong"]
+      venue: "EMNLP"
+      year: 2025
+      type: "conference"
+      links:
+        pdf: https://aclanthology.org/2025.emnlp-main.617/
+      corresponding: ["Jieming Zhu"]
+      facets:
+        selected: false
+        rank: [ "CCF-B" ]
+        area: [ "NLP", "CV" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models"]
+    - title: "RecBase: Generative Foundation Model Pretraining for Zero-Shot Recommendation"
+      authors: ["Sashuai Zhou", "Weinan Gan", "Qijiong Liu", "Ke Lei", "Jieming Zhu", "Hai Huang", "Yan Xia", "Ruiming Tang", "Zhenhua Dong", "Zhou Zhao"]
+      venue: "EMNLP"
+      year: 2025
+      type: "conference"
+      links:
+        pdf: https://aclanthology.org/2025.emnlp-main.786/
+        code: https://github.com/reczoo/RecBase
+      corresponding: ["Jieming Zhu", "Zhou Zhao"]
+      facets:
+        selected: true
+        rank: [ "CCF-B" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["generative recommendation"]
+    - title: "Evaluating Recabilities of Foundation Models: A Multi-Domain, Multi-Dataset Benchmark"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Yingxin Lai", "Xiaoyu Dong", "Lu Fan", "Zhipeng Bian", "Zhenhua Dong", "Xiao-Ming Wu"]
+      venue: "arXiv"
+      year: 2025
+      type: "preprint"
+      corresponding: ["Jieming Zhu", "Xiao-Ming Wu"]
+      links:
+        arxiv: https://arxiv.org/abs/2508.21354
+        code: https://github.com/Jyonn/RecBench-MD
+      facets:
+        selected: false
+        rank: [  ]
+        area: [ "NLP", "RS" ]
+        presentation: [ ]
+      tags: ["large language models", "recommendation", "benchmark"]
+    - title: "Netsafe: Exploring the Topological Safety of Multi-Agent Networks"
+      authors: ["Miao Yu", "Shilong Wang", "Guibin Zhang", "Junyuan Mao", "Chenlong Yin", "Qijiong Liu", "Qingsong Wen", "Kun Wang", "Yang Wang"]
+      venue: "ACL"
+      year: 2025
+      type: "conference"
+      equal_contrib: ["Miao Yu", "Shilong Wang"]
+      corresponding: ["Kun Wang", "Yang Wang"]
+      links:
+        pdf: https://aclanthology.org/2025.findings-acl.150/
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "Security" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models"]
+    - title: "Learning Multi-Aspect Item Palette: A Semantic Tokenization Framework for Generative Recommendation"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Zhaocheng Du", "Lu Fan", "Zhou Zhao", "Xiao-Ming Wu"]
+      venue: "arXiv"
+      year: 2025
+      type: "preprint"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        arxiv: https://arxiv.org/abs/2409.07276
+      facets:
+        selected: false
+        rank: [  ]
+        area: [ "NLP", "RS" ]
+        presentation: [ ]
+      tags: ["large language models", "generative recommendation", "vector quantization"]
+    - title: "Legommenders: A Comprehensive Content-Based Recommendation Library with LLM Support"
+      authors: ["Qijiong Liu", "Lu Fan", "Xiao-Ming Wu"]
+      venue: "TheWebConf"
+      year: 2025
+      type: "conference"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3701716.3715305
+        code: https://github.com/Jyonn/Legommenders
+      facets:
+        selected: true
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Oral" ]
+      tags: ["large language models", "recommendation", "benchmark"]
+    - title: "Leveraging ChatGPT to Empower Training-free Dataset Condensation for Content-based Recommendation"
+      authors: ["Jiahao Wu", "Qijiong Liu", "Hengchang Hu", "Wenqi Fan", "Shengcai Liu", "Qing Li", "Xiao-Ming Wu", "Ke Tang"]
+      venue: "TheWebConf"
+      year: 2025
+      type: "conference"
+      equal_contrib: ["Jiahao Wu", "Qijiong Liu"]
+      corresponding: ["Xiao-Ming Wu", "Ke Tang"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3701716.3715555
+        code: https://github.com/Jyonn/TF-DCon
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models", "recommendation", "dataset condensation"]
+    - title: "Node Identifiers: Compact, Discrete Representations for Efficient Graph Learning"
+      authors: ["Yuankai Luo", "Hongkang Li", "Qijiong Liu", "Lei Shi", "Xiao-Ming Wu"]
+      venue: "ICLR"
+      year: 2025
+      type: "conference"
+      equal_contrib: ["Hongkang Li", "Qijiong Liu"]
+      corresponding: ["Lei Shi", "Xiao-Ming Wu"]
+      links:
+        pdf: https://openreview.net/forum?id=t9lS1lX9FQ
+        code: https://github.com/LUOyk1999/NodeID
+      facets:
+        selected: false
+        rank: [  ]
+        area: [ "Graph" ]
+        presentation: [ "Poster" ]
+      tags: ["vector quantization"]
+    - title: "EasyGen: Easing Multimodal Generation with BiDiffuser and LLMs"
+      authors: ["Xiangyu Zhao", "Bo Liu", "Qijiong Liu", "Guangyuan Shi", "Xiao-Ming Wu"]
+      venue: "ACL"
+      year: 2024
+      type: "conference"
+      equal_contrib: ["Bo Liu", "Qijiong Liu", "Guangyuan Shi"]
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://aclanthology.org/2024.acl-long.74/
+        code: https://github.com/xiangyu-mm/EasyGen
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "MM", "NLP" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models"]
+    - title: "CoST: Contrastive Quantization based Semantic Tokenization for Generative Recommendation"
+      authors: ["Jieming Zhu", "Mengqun Jin", "Qijiong Liu", "Zexuan Qiu", "Zhenhua Dong", "Xiu Li"]
+      venue: "RecSys"
+      year: 2024
+      type: "conference"
+      equal_contrib: ["Jieming Zhu", "Mengqun Jin"]
+      corresponding: ["Xiu Li"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3640457.3688178
+      facets:
+        selected: false
+        rank: [ "CCF-C" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models", "generative recommendation", "vector quantization"]
+    - title: "AI Can Be Cognitively Biased: An Exploratory Study on Threshold Priming in LLM-Based Batch Relevance Assessment"
+      authors: ["Nuo Chen", "Jiqun Liu", "Xiaoyu Dong", "Qijiong Liu", "Tetsuya Sakai", "Xiao-Ming Wu"]
+      venue: "SIGIR-AP"
+      year: 2024
+      type: "conference"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3673791.3698420
+      facets:
+        selected: false
+        rank: [  ]
+        area: [ "NLP" ]
+        presentation: [ ]
+      tags: ["large language models"]
+    - title: "Condensing Pre-augmented Recommendation Data via Lightweight Policy Gradient Estimation"
+      authors: ["Jiahao Wu", "Wenqi Fan", "Shengcai Liu", "Qijiong Liu", "Rui He", "Qing Li", "Ke Tang"]
+      venue: "TDKE"
+      year: 2024
+      type: "journal"
+      corresponding: ["Shengcai Liu"]
+      links:
+        pdf: https://ieeexplore.ieee.org/document/10726790/
+        code: https://github.com/JiahaoWuGit/DConRec
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "RS" ]
+        presentation: [ ]
+      tags: ["recommendation", "dataset condensation"]
+    - title: "Multimodal Pretraining, Adaptation, and Generation for Recommendation: A Survey"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Yanting Yang", "Quanyu Dai", "Zhaocheng Du", "Xiao-Ming Wu", "Zhou Zhao", "Rui Zhang", "Zhenhua Dong"]
+      venue: "KDD"
+      year: 2024
+      type: "conference"
+      equal_contrib: ["Qijiong Liu", "Jieming Zhu"]
+      corresponding: ["Jieming Zhu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3637528.3671473
+        project: https://mmrec.github.io/
+      facets:
+        selected: true
+        rank: [ "CCF-A" ]
+        area: [ "MM", "RS" ]
+        presentation: [ "Tutorial" ]
+      tags: ["large language models", "generative recommendation"]
+    - title: "Vector Quantization for Recommender Systems: A Review and Outlook"
+      authors: ["Qijiong Liu", "Xiaoyu Dong", "Jiaren Xiao", "Nuo Chen", "Hengchang Hu", "Jieming Zhu", "Chenxu Zhu", "Tetsuya Sakai", "Xiao-Ming Wu"]
+      venue: "arXiv"
+      year: 2024
+      type: "preprint"
+      equal_contrib: ["Qijiong Liu", "Xiaoyu Dong"]
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        arxiv: https://arxiv.org/abs/2405.03110
+        project: https://github.com/Jyonn/VQ4Rec
+      facets:
+        selected: false
+        rank: [  ]
+        area: [ "RS" ]
+        presentation: [ ]
+      tags: ["recommendation", "vector quantization"]
+    - title: "Benchmarking News Recommendation in the Era of Green AI"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Quanyu Dai", "Xiao-Ming Wu"]
+      venue: "TheWebConf"
+      year: 2024
+      type: "conference"
+      equal_contrib: ["Qijiong Liu", "Jieming Zhu"]
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3589335.3651472
+        project: https://github.com/Jyonn/Legommenders
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models", "recommendation", "benchmark"]
+    - title: "Discrete Semantic Tokenization for Deep CTR Prediction"
+      authors: ["Qijiong Liu", "Hengchang Hu", "Jiahao Wu", "Jieming Zhu", "Min-Yen Kan", "Xiao-Ming Wu"]
+      venue: "TheWebConf"
+      year: 2024
+      type: "conference"
+      corresponding: ["Min-Yen Kan", "Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3589335.3651558
+        code: https://github.com/Jyonn/SemanticTokenizer
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models", "generative recommendation", "vector quantization"]
+    - title: "Learning Category Trees for ID-Based Recommendation: Exploring the Power of Differentiable Vector Quantization"
+      authors: ["Qijiong Liu", "Lu Fan", "Jiaren Xiao", "Jieming Zhu", "Xiao-Ming Wu"]
+      venue: "TheWebConf"
+      year: 2024
+      type: "conference"
+      equal_contrib: ["Lu Fan", "Jiaren Xiao"]
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3589334.3645484
+        code: https://github.com/Jyonn/Cage/
+      facets:
+        selected: true
+        rank: [ "CCF-A" ]
+        area: [ "RS" ]
+        presentation: [ "Poster" ]
+      tags: ["recommendation", "vector quantization"]
+    - title: "ONCE: Boosting Content-based Recommendation with Both Open-and Closed-source Large Language Models"
+      authors: ["Qijiong Liu", "Nuo Chen", "Tetsuya Sakai", "Xiao-Ming Wu"]
+      venue: "WSDM"
+      year: 2024
+      type: "conference"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3616855.3635845
+        code: https://github.com/Jyonn/ONCE
+      facets:
+        selected: true
+        rank: [ "CCF-B" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Poster" ]
+      note: Top-2 Highest Cited Paper in WSDM 2024
+      tags: ["large language models", "recommendation"]
+    - title: "Lightweight Modality Adaptation to Sequential Recommendation via Correlation Supervision"
+      authors: ["Hengchang Hu", "Qijiong Liu", "Chuang Li", "Min-Yen Kan"]
+      venue: "ECIR"
+      year: 2024
+      type: "conference"
+      corresponding: ["Min-Yen Kan"]
+      links:
+        pdf: https://link.springer.com/chapter/10.1007/978-3-031-56027-9_8
+        code: https://github.com/HoldenHu/KDSR
+      facets:
+        selected: false
+        rank: [ "CCF-C" ]
+        area: [ "MM", "RS" ]
+        presentation: [ "Oral" ]
+      tags: ["large language models", "recommendation", "vector quantization"]
+    - title: "FANS: Fast Non-Autoregressive Sequence Generation for Item List Continuation"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Jiahao Wu", "Tiandeng Wu", "Zhenhua Dong", "Xiao-Ming Wu"]
+      venue: "TheWebConf"
+      year: 2023
+      type: "conference"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://dl.acm.org/doi/10.1145/3543507.3583430
+        code: https://github.com/Jyonn/FANS
+      facets:
+        selected: true
+        rank: [ "CCF-A" ]
+        area: [ "RS" ]
+        presentation: [ "Oral" ]
+      tags: ["generative recommendation"]
+    - title: "Continual Graph Convolutional Network for Text Classification"
+      authors: ["Tiandeng Wu", "Qijiong Liu", "Yi Cao", "Yao Huang", "Xiao-Ming Wu", "Jiandong Ding"]
+      venue: "AAAI"
+      year: 2023
+      type: "conference"
+      equal_contrib: ["Tiandeng Wu", "Qijiong Liu"]
+      corresponding: ["Xiao-Ming Wu", "Jiandong Ding"]
+      links:
+        pdf: https://ojs.aaai.org/index.php/AAAI/article/view/26611/26383
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP" ]
+        presentation: [ "Poster" ]
+      tags: ["large language models"]
+    - title: "Boosting Deep CTR Prediction with a Plug-and-Play Pre-trainer for News Recommendation"
+      authors: ["Qijiong Liu", "Jieming Zhu", "Quanyu Dai", "Xiao-Ming Wu"]
+      venue: "COLING"
+      year: 2022
+      type: "conference"
+      corresponding: ["Xiao-Ming Wu"]
+      links:
+        pdf: https://aclanthology.org/2022.coling-1.249/
+        code: https://github.com/Jyonn/PREC
+      facets:
+        selected: false
+        rank: [ "CCF-B" ]
+        area: [ "NLP", "RS" ]
+        presentation: [ "Oral" ]
+      tags: ["large language models", "recommendation"]
+    - title: "Weak Supervision Enhanced Generative Network for Question Generation"
+      authors: ["Yutong Wang", "Jiyuan Zheng", "Qijiong Liu", "Zhou Zhao", "Jun Xiao", "Yueting Zhuang"]
+      venue: "IJCAI"
+      year: 2019
+      type: "conference"
+      corresponding: ["Zhou Zhao"]
+      links:
+        pdf: https://www.ijcai.org/proceedings/2019/0528.pdf
+      facets:
+        selected: false
+        rank: [ "CCF-A" ]
+        area: [ "NLP" ]
+        presentation: [ "Poster" ]
+
+projects:
+  - name: "Legommenders"
+    role: "Lead"
+    timeframe: "2024–"
+    summary: "Executable-specification benchmark for code tasks."
+    links:
+      github: https://github.com/Jyonn/Legommenders
+      demo: ""
+      paper: ""
+
+services:
+  - category: "Area Chair"
+    items:
+      - name: "ACL ARR"
+        year: 2025
+        note: ""
+  - category: "Reviewer"
+    items:
+      - name: "NeurIPS"
+        years: [2024, 2025]
+      - name: "ICLR"
+        years: [2025]
+      - name: "TheWebConf"
+        years: [2024, 2025]
+      - name: "ACL ARR"
+        years: [2024, 2025]
+
+
+teaching:
+  - role: "Teaching Assistant"
+    course: "E-Commerce Technology and Application"
+    org: "The Hong Kong Polytechnic University"
+    term: "COMP4121"
+    instructor:
+      name: "Chun Bun Henry Chan"
+      link: https://www.polyu.edu.hk/comp/people/academic-staff/dr-chan-chun-bun-henry/
+    year: 2023
+  - role: "Teaching Assistant"
+    course: "Computer Vision and Image Processing"
+    org: "The Hong Kong Polytechnic University"
+    term: "COMP5523"
+    instructor:
+      name: "Xiao-Ming Wu"
+      link: https://www4.comp.polyu.edu.hk/~csxmwu/
+    year: 2022
+  - role: "Teaching Assistant"
+    course: "Big Data Computing"
+    org: "The Hong Kong Polytechnic University"
+    term: "COMP5434"
+    instructor:
+      name: "Jieming Shi"
+      link: https://www.polyu.edu.hk/comp/people/academic-staff/dr-shi-jieming/
+    year: 2022
+  - role: "Teaching Assistant"
+    course: "Data Structures and Algorithms"
+    org: "The Hong Kong Polytechnic University"
+    term: "COMP2011"
+    instructor:
+      name: "Yixin Cao"
+      link: https://www.polyu.edu.hk/comp/people/academic-staff/dr-cao-yixin/
+    year: 2021
+  - role: "Teaching Assistant"
+    course: "Secure Programming"
+    org: "Zhejiang University"
+    term: "Computer Science and Technology"
+    instructor:
+      name: "Tianlei Hu"
+      link: https://person.zju.edu.cn/en/htl#836295
+    year: 2017
+
+awards:
+  - title: "COMP PhD Thesis Merit Award"
+    org: "The Hong Kong Polytechnic University"
+    year: 2025
+    note: ""
+    links: {}
+  - title: "ByteDance Jindouyun Talent Program"
+    org: "ByteDance"
+    year: 2025
+  - title: "Research Student Attachment Programme"
+    org: "The Hong Kong Polytechnic University"
+    year: 2023
+  - title: "AAAI Student Scholarship"
+    org: "AAAI"
+    year: 2023
+  - title: "Brave Star Internship Program"
+    org: "Huawei"
+    year: 2022
+  - title: "Brave Star Internship Program"
+    org: "Huawei"
+    year: 2020
+  - title: "Outstanding Graduate of Zhejiang University"
+    org: "Zhejiang University"
+    year: 2018
+  - title: "Outstanding Engineer Scholarship of Zhejiang University"
+    org: "Zhejiang University"
+    year: 2018
+  - title: "Excellent Talent Training Program in Zhejiang University"
+    org: "Zhejiang University"
+    year: 2018
+  - title: "Cisco International Internship Program"
+    org: "Cisco"
+    year: 2017
+  - title: "New Media Scholarship"
+    org: "Zhejiang Daily & Alibaba"
+    year: 2016
+
+talks: []
+
+misc:
+  skills: ["PyTorch", "Django", "Angular"]
+  languages:
+    - name: "Chinese"
+      level: "Native"
+    - name: "English"
+      level: "Fluent"

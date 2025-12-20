@@ -1,0 +1,612 @@
+{{ define "main" }}
+{{ $cv := site.Data.resume }}
+
+{{/* -----------------------------
+Helpers: normalize + compare names
+------------------------------ */}}
+{{ $myRaw := $cv.header.name | default "" }}
+{{ $my := $myRaw | lower | replaceRE "[^a-z\\s,]" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
+{{ $myParts := split $my " " }}
+{{ $myLast := cond (ge (len $myParts) 1) (index $myParts (sub (len $myParts) 1)) "" }}
+{{ $myGiven := cond (ge (len $myParts) 2) (delimit (first (sub (len $myParts) 1) $myParts) " ") "" }}
+{{ $mySwap1 := (printf "%s %s" $myLast $myGiven) | strings.TrimSpace }}
+{{ $mySwap2 := (printf "%s, %s" $myLast $myGiven) | strings.TrimSpace }}
+
+<main class="page">
+    <section class="cv cv-onecol">
+
+        <!-- =========================
+             Header
+        ========================== -->
+        <header class="cv-head">
+            <div class="cv-head-top">
+                <h1 class="cv-name">{{ $cv.header.name }}</h1>
+
+                <div class="cv-sub">
+                    {{ with $cv.header.title }}<span class="cv-title">{{ . }}</span>{{ end }}
+                    {{ with $cv.header.affiliation }}<span class="cv-aff"> · {{ . }}</span>{{ end }}
+                    {{ with $cv.header.location }}<span class="cv-loc"> · {{ . }}</span>{{ end }}
+                </div>
+
+                <div class="cv-contact">
+                    {{ with $cv.header.email }}{{ if ne . "" }}<span>Email: <a href="mailto:{{ . }}">{{ . }}</a></span>{{ end }}{{ end }}
+                    {{ with $cv.header.website }}{{ if ne . "" }}<span> · Web: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></span>{{ end }}{{ end }}
+
+                    {{ with site.Data.nav.social }}
+                    {{ if gt (len .) 0 }}
+                    <span> · </span>
+                    {{ $first := true }}
+                    {{ range . }}
+                    {{ $label := or .label .name }}
+                    {{ if and .url $label }}
+                    {{ if not $first }}<span> · </span>{{ end }}
+                    <a class="cv-social" href="{{ .url }}" target="_blank" rel="noopener">{{ $label }}</a>
+                    {{ $first = false }}
+                    {{ end }}
+                    {{ end }}
+                    {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <div class="cv-head-actions">
+                <a class="cv-btn" href="{{ "/" | relURL }}">Home</a>
+            </div>
+        </header>
+
+        <!-- =========================
+             Positions (四象限)
+        ========================== -->
+        {{ with $cv.positions }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Positions</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-row">
+                        <div class="cv-item-left">
+                            <div class="cv-item-title">
+                                {{ .role }}
+                                {{ with .kind }}<span class="cv-badge kind-{{ . }}">{{ . }}</span>{{ end }}
+                            </div>
+                        </div>
+                        <div class="cv-item-right">
+                            <span class="cv-time">{{ .start }} – {{ .end }}</span>
+                        </div>
+                    </div>
+
+                    <div class="cv-item-meta">
+                        <div class="cv-item-meta-left">
+                            {{ .org }}{{ with .dept }} · {{ . }}{{ end }}
+                        </div>
+                        <div class="cv-item-meta-right">
+                            {{ with .location }}{{ . }}{{ end }}
+                        </div>
+                    </div>
+
+                    {{ with .description }}
+                    {{ if ne . "" }}
+                    <div class="cv-item-desc">{{ . | markdownify }}</div>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <!-- =========================
+             Education（/ 分隔；Advisor/Thesis link 低调；紧凑；Thesis award badge）
+        ========================== -->
+        {{ with $cv.education }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Education</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-row">
+                        <div class="cv-item-left">
+                            <div class="cv-item-title">
+                                {{ .degree }}{{ with .field }} / {{ . }}{{ end }}
+                            </div>
+                        </div>
+                        <div class="cv-item-right">
+                            <span class="cv-time">{{ .start }} – {{ .end }}</span>
+                        </div>
+                    </div>
+
+                    <div class="cv-item-meta">
+                        <div class="cv-item-meta-left">{{ .school }}</div>
+                        <div class="cv-item-meta-right">{{ with .location }}{{ . }}{{ end }}</div>
+                    </div>
+
+                    {{ with .advisors }}
+                    {{ if gt (len .) 0 }}
+                    <div class="cv-item-desc compact">
+                        <span class="cv-k">Advisor:</span>
+                        {{ $i := 0 }}
+                        {{ range . }}
+                        {{ if gt $i 0 }}, {{ end }}
+                        {{ if and .link (ne .link "") }}
+                        <a class="cv-inline" href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>
+                        {{ else }}
+                        {{ .name }}
+                        {{ end }}
+                        {{ $i = add $i 1 }}
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                    {{ end }}
+
+                    {{ with .thesis }}
+                    {{ if .title }}
+                    <div class="cv-item-desc compact">
+                        <span class="cv-k">Thesis:</span>
+                        {{ if and .link (ne .link "") }}
+                        <a class="cv-inline" href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>
+                        {{ else }}
+                        {{ .title }}
+                        {{ end }}
+                        {{ with .award }}
+                        {{ if ne . "" }}
+                        <span class="cv-award-badge">{{ . }}</span>
+                        {{ end }}
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <!-- =========================
+             Publications (Filter + Search)
+             - Selected/All toggle
+             - First/All toggle  (First includes co-first by inference, but no separate co-first UI)
+             - Filter collapsible (single column)
+             - Search + Clear on second line
+        ========================== -->
+        {{ $pubs := (cond (and (isset $cv "publications") (isset $cv.publications "items")) $cv.publications.items (slice)) }}
+        {{ if gt (len $pubs) 0 }}
+        {{ $settings := (cond (and (isset $cv.publications "settings")) $cv.publications.settings (dict)) }}
+
+        {{ $defaultView := "selected" }}
+        {{ if and (isset $settings "default_view") }}{{ $defaultView = $settings.default_view }}{{ end }}
+
+        {{ $showLegend := true }}
+        {{ if and (isset $settings "legend") }}{{ $showLegend = $settings.legend }}{{ end }}
+
+        {{ $showPresLabel := true }}
+        {{ $showRankLabel := true }}
+        {{ $showAreaLabel := false }}
+        {{ $showSelLabel := true }}
+        {{ $showFirstLabel := true }}
+        {{ if and (isset $settings "show_labels") }}
+        {{ with $settings.show_labels }}
+        {{ if isset . "presentation" }}{{ $showPresLabel = .presentation }}{{ end }}
+        {{ if isset . "rank" }}{{ $showRankLabel = .rank }}{{ end }}
+        {{ if isset . "area" }}{{ $showAreaLabel = .area }}{{ end }}
+        {{ if isset . "selected" }}{{ $showSelLabel = .selected }}{{ end }}
+        {{ if isset . "first" }}{{ $showFirstLabel = .first }}{{ end }}
+        {{ end }}
+        {{ end }}
+
+        {{ $facetOrder := (dict) }}
+        {{ if and (isset $settings "facet_order") }}{{ $facetOrder = $settings.facet_order }}{{ end }}
+
+        {{ $facetAllow := (dict) }}
+        {{ if and (isset $settings "facet_allow") }}{{ $facetAllow = $settings.facet_allow }}{{ end }}
+
+        {{ $facetDisplay := (dict) }}
+        {{ if and (isset $settings "facet_display") }}{{ $facetDisplay = $settings.facet_display }}{{ end }}
+
+        <div class="cv-sec" id="pubs">
+            <div class="cv-sec-title">Publications</div>
+
+            {{ if $showLegend }}
+            <div class="cv-legend">† equal contribution · ✉ corresponding author</div>
+            {{ end }}
+
+            <div class="pubs-panel"
+                 data-default-view="{{ $defaultView }}"
+                 data-facet-order='{{ $facetOrder | jsonify }}'
+                 data-facet-allow='{{ $facetAllow | jsonify }}'
+                 data-facet-display='{{ $facetDisplay | jsonify }}'>
+
+                <!-- Row 1: toggles + filter button -->
+                <div class="pubs-row pubs-row-1">
+                    <div class="pubs-toggles">
+                        <label class="toggle">
+                            <input type="checkbox" class="toggle-input pubs-selected-only" {{ if eq (lower $defaultView) "selected" }}checked{{ end }}>
+                            <span class="toggle-track">
+                  <span class="toggle-opt">Selected</span>
+                  <span class="toggle-opt">All</span>
+                  <span class="toggle-thumb"></span>
+                </span>
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" class="toggle-input pubs-first-only">
+                            <span class="toggle-track">
+                  <span class="toggle-opt">First</span>
+                  <span class="toggle-opt">All</span>
+                  <span class="toggle-thumb"></span>
+                </span>
+                        </label>
+                    </div>
+
+                    <button class="pubs-filter-btn" type="button" aria-expanded="false">
+                        <span class="pubs-filter-icon"></span>
+                        <span class="pubs-filter-text">Filter</span>
+                    </button>
+                </div>
+
+                <!-- Collapsible single-column facets -->
+                <div class="pubs-facets is-collapsed">
+                    <div class="facet" data-facet="rank">
+                        <div class="facet-title">Rank</div>
+                        <div class="facet-body"></div>
+                    </div>
+
+                    <div class="facet" data-facet="area">
+                        <div class="facet-title">Area</div>
+                        <div class="facet-body"></div>
+                    </div>
+
+                    <div class="facet" data-facet="presentation">
+                        <div class="facet-title">Presentation</div>
+                        <div class="facet-body"></div>
+                    </div>
+
+                    <div class="facet" data-facet="tags">
+                        <div class="facet-title">Tags</div>
+                        <div class="facet-body"></div>
+                    </div>
+                </div>
+
+                <!-- Row 2: search + clear + count -->
+                <div class="pubs-row pubs-row-2">
+                    <input class="pubs-search" type="search" placeholder="Search title / authors / venue / tags" aria-label="Search publications" />
+                    <button class="pubs-clear" type="button">Clear</button>
+                    <div class="pubs-count" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="cv-sec-body pubs-list" id="pubsList"
+                 data-show-pres-label="{{ cond $showPresLabel "true" "false" }}"
+            data-show-rank-label="{{ cond $showRankLabel "true" "false" }}"
+            data-show-area-label="{{ cond $showAreaLabel "true" "false" }}"
+            data-show-sel-label="{{ cond $showSelLabel "true" "false" }}"
+            data-show-first-label="{{ cond $showFirstLabel "true" "false" }}"
+            data-allow-presentation='{{ (cond (and (isset $facetAllow "presentation")) $facetAllow.presentation (slice)) | jsonify }}'
+            >
+            {{ $items := sort $pubs "year" "desc" }}
+            {{ $prevYear := -1 }}
+            {{ range $items }}
+            {{ if ne .year $prevYear }}
+            {{ $prevYear = .year }}
+            <div class="cv-year pub-year" data-year="{{ .year }}">{{ .year }}</div>
+            {{ end }}
+
+            {{ $facets := (.facets | default (dict)) }}
+            {{ $rank := ($facets.rank | default (slice)) }}
+            {{ $area := ($facets.area | default (slice)) }}
+            {{ $pres := ($facets.presentation | default (slice)) }}
+            {{ $sel := ($facets.selected | default false) }}
+            {{ $tags := (.tags | default (slice)) }}
+
+            {{/* ---- first-author inference (First includes co-first group, but not "equal contrib at later position") ---- */}}
+            {{ $authors := (.authors | default (slice)) }}
+            {{ $eq := (.equal_contrib | default (slice)) }}
+
+            {{ $meInFirstGroup := false }}
+            {{ if gt (len $authors) 0 }}
+            {{/* find contiguous co-first prefix where authors[i] in equal_contrib */}}
+            {{ $k := 0 }}
+            {{ range $idx, $a := $authors }}
+            {{ if in $eq $a }}
+            {{ $k = add $k 1 }}
+            {{ else }}
+            {{/* stop at first non-equal-contrib author */}}
+            {{/* cannot break in Go template; emulate by checking idx==k */}}
+            {{ end }}
+            {{ end }}
+            {{/* The above counts all authors in eq; we need contiguous prefix only.
+            We'll compute prefix length properly below in JS for filtering; here for labels, do a conservative heuristic:
+            - if your name is authors[0] -> first
+            - else if your name is in equal_contrib AND authors[0] is in equal_contrib -> treat as co-first label (still "First")
+            */}}
+            {{ $a0 := (index $authors 0) }}
+            {{ $a0n := $a0 | lower | replaceRE "[^a-z\\s,]" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
+            {{ $me0 := or (eq $a0n $my) (or (eq $a0n $mySwap1) (eq $a0n $mySwap2)) }}
+            {{ if $me0 }}
+            {{ $meInFirstGroup = true }}
+            {{ else }}
+            {{/* check if I'm in equal_contrib AND first author is in equal_contrib */}}
+            {{ $meEq := in $eq $myRaw }}
+            {{ if not $meEq }}
+            {{ range $eq }}
+            {{ $x := . | lower | replaceRE "[^a-z\\s,]" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
+            {{ if or (eq $x $my) (or (eq $x $mySwap1) (eq $x $mySwap2)) }}{{ $meEq = true }}{{ end }}
+            {{ end }}
+            {{ end }}
+            {{ if and $meEq (in $eq $a0) }}
+            {{ $meInFirstGroup = true }}
+            {{ end }}
+            {{ end }}
+            {{ end }}
+
+            {{ $cor := (.corresponding | default (slice)) }}
+            {{ $isCorr := in $cor $myRaw }}
+            {{ if not $isCorr }}
+            {{ range $cor }}
+            {{ $x := . | lower | replaceRE "[^a-z\\s,]" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
+            {{ if or (eq $x $my) (or (eq $x $mySwap1) (eq $x $mySwap2)) }}{{ $isCorr = true }}{{ end }}
+            {{ end }}
+            {{ end }}
+
+            {{ $rankStr := (delimit $rank "|") }}
+            {{ $areaStr := (delimit $area "|") }}
+            {{ $presStr := (delimit $pres "|") }}
+            {{ $tagsStr := (delimit $tags "|") }}
+
+            <div class="cv-pub pub-item"
+                 data-venue="{{ .venue | default "" }}"
+            data-year="{{ .year }}"
+            data-rank="{{ $rankStr }}"
+            data-area="{{ $areaStr }}"
+            data-presentation="{{ $presStr }}"
+            data-selected="{{ cond $sel "true" "false" }}"
+            data-first="{{ cond $meInFirstGroup "true" "false" }}"
+            data-tags="{{ $tagsStr }}"
+            data-title="{{ .title | default "" }}"
+            data-authors="{{ delimit $authors ", " }}"
+            data-equal="{{ delimit $eq "|"}}"
+            >
+            <div class="cv-pub-title">
+                {{ $v := .venue | default "" }}
+                <span class="cv-venue {{ if or (eq $v "arXiv") (eq $v "ArXiv") }}is-arxiv{{ end }}">{{ $v }}</span>
+
+                {{/* labels row only rendered if we have at least one label to show */}}
+                {{ $hasLabel := false }}
+                {{ if and $showPresLabel (gt (len $pres) 0) }}{{ $hasLabel = true }}{{ end }}
+                {{ if and $showRankLabel (gt (len $rank) 0) }}{{ $hasLabel = true }}{{ end }}
+                {{ if and $showAreaLabel (gt (len $area) 0) }}{{ $hasLabel = true }}{{ end }}
+                {{ if and $showSelLabel $sel }}{{ $hasLabel = true }}{{ end }}
+                {{ if and $showFirstLabel $meInFirstGroup }}{{ $hasLabel = true }}{{ end }}
+                {{ if $isCorr }}{{ $hasLabel = true }}{{ end }}
+
+                {{ if $hasLabel }}
+                <span class="pub-labels">
+                    {{/* presentation labels (actual allowlist filtering is in JS too; here just show raw, CSS won’t reserve space if absent) */}}
+                    {{ if $showPresLabel }}
+                      {{ range $pres }}
+                        {{ if or (eq . "Oral") (eq . "Tutorial") }}<span class="pub-tag tag-oral">{{ . }}</span>{{ end }}
+                      {{ end }}
+                    {{ end }}
+
+                    {{ if $showRankLabel }}{{ range $rank }}<span class="pub-tag">{{ . }}</span>{{ end }}{{ end }}
+                    {{ if $showAreaLabel }}{{ range $area }}<span class="pub-tag">{{ . }}</span>{{ end }}{{ end }}
+                    {{ if and $showSelLabel $sel }}<span class="pub-tag tag-selected">Selected</span>{{ end }}
+                    {{ if and $showFirstLabel $meInFirstGroup }}<span class="pub-tag">First</span>{{ end }}
+                    {{ if $isCorr }}<span class="pub-tag">✉</span>{{ end }}
+                  </span>
+                {{ end }}
+
+                <span class="cv-titletext">{{ .title }}</span>
+                {{ with .note }}{{ if ne . "" }}<span class="cv-note"> · {{ . }}</span>{{ end }}{{ end }}
+            </div>
+
+            <div class="cv-pub-authors">
+                {{ $i := 0 }}
+                {{ range $authors }}
+                {{ $aRaw := . }}
+                {{ $a := $aRaw | lower | replaceRE "[^a-z\\s,]" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
+                {{ $isMe := or (eq $a $my) (or (eq $a $mySwap1) (eq $a $mySwap2)) }}
+                {{ $isEq := in $eq $aRaw }}
+                {{ $isCorA := in $cor $aRaw }}
+
+                {{ if gt $i 0 }}, {{ end }}
+                {{ if $isMe }}
+                <span class="cv-me">{{ $aRaw }}</span>
+                {{ else }}
+                {{ $aRaw }}
+                {{ end }}
+                {{ if $isEq }}<span class="cv-mark">†</span>{{ end }}
+                {{ if $isCorA }}<span class="cv-mark">✉</span>{{ end }}
+
+                {{ $i = add $i 1 }}
+                {{ end }}
+            </div>
+
+            {{ with .links }}
+            <div class="cv-pub-links">
+                {{ with .pdf }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">PDF</a>{{ end }}{{ end }}
+                {{ with .arxiv }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">arXiv</a>{{ end }}{{ end }}
+                {{ with .code }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}{{ end }}
+                {{ with .project }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">Project</a>{{ end }}{{ end }}
+            </div>
+            {{ end }}
+        </div>
+        {{ end }}
+        </div>
+
+        <script src="{{ "js/pubs-filter.js" | relURL }}" defer></script>
+        </div>
+        {{ end }}
+
+        <!-- =========================
+             Academic Service
+        ========================== -->
+        {{ with $cv.services }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Academic Service</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-title">{{ .category }}</div>
+                    {{ with .items }}
+                    {{ if gt (len .) 0 }}
+                    <ul class="cv-bullets">
+                        {{ range . }}
+                        <li>
+                            <span class="cv-s-name">{{ .name }}</span>
+                            {{ with .year }}<span class="cv-s-year"> · {{ . }}</span>{{ end }}
+                            {{ with .years }}<span class="cv-s-year"> · {{ delimit . ", " }}</span>{{ end }}
+                            {{ with .note }}{{ if ne . "" }}<span class="cv-s-note"> · {{ . }}</span>{{ end }}{{ end }}
+                        </li>
+                        {{ end }}
+                    </ul>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <!-- =========================
+             Awards
+        ========================== -->
+        {{ with $cv.awards }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Awards</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-row">
+                        <div class="cv-item-left">
+                            <div class="cv-item-title">{{ .title }}</div>
+                        </div>
+                        <div class="cv-item-right">
+                            {{ with .year }}<span class="cv-time">{{ . }}</span>{{ end }}
+                        </div>
+                    </div>
+
+                    <div class="cv-item-meta">
+                        <div class="cv-item-meta-left">{{ with .org }}{{ . }}{{ end }}</div>
+                        <div class="cv-item-meta-right">{{ with .location }}{{ . }}{{ end }}</div>
+                    </div>
+
+                    {{ with .note }}{{ if ne . "" }}<div class="cv-item-desc">{{ . }}</div>{{ end }}{{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <!-- =========================
+             Teaching
+        ========================== -->
+        {{ with $cv.teaching }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Teaching</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-row">
+                        <div class="cv-item-left">
+                            <div class="cv-item-title">{{ .role }} / {{ .course }}</div>
+                        </div>
+                        <div class="cv-item-right">
+                            {{ with .year }}<span class="cv-time">{{ . }}</span>{{ end }}
+                        </div>
+                    </div>
+
+                    <div class="cv-item-meta">
+                        <div class="cv-item-meta-left">
+                            {{ .org }}{{ with .term }} · {{ . }}{{ end }}
+                        </div>
+                        <div class="cv-item-meta-right">
+                            {{ with .location }}{{ . }}{{ end }}
+                        </div>
+                    </div>
+
+                    {{ if isset . "instructor" }}
+                    <div class="cv-item-desc compact">
+                        <span class="cv-k">Instructor:</span>
+                        {{ $ins := .instructor }}
+                        {{ if reflect.IsSlice $ins }}
+                        {{ $j := 0 }}
+                        {{ range $ins }}
+                        {{ if gt $j 0 }}, {{ end }}
+                        {{ if and .link (ne .link "") }}
+                        <a class="cv-inline" href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>
+                        {{ else }}
+                        {{ .name }}
+                        {{ end }}
+                        {{ $j = add $j 1 }}
+                        {{ end }}
+                        {{ else }}
+                        {{ if and $ins.link (ne $ins.link "") }}
+                        <a class="cv-inline" href="{{ $ins.link }}" target="_blank" rel="noopener">{{ $ins.name }}</a>
+                        {{ else }}
+                        {{ $ins.name }}
+                        {{ end }}
+                        {{ end }}
+                    </div>
+                    {{ end }}
+
+                    {{ with .summary }}{{ if ne . "" }}<div class="cv-item-desc">{{ . }}</div>{{ end }}{{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <!-- =========================
+             Projects
+        ========================== -->
+        {{ with $cv.projects }}
+        {{ if gt (len .) 0 }}
+        <div class="cv-sec">
+            <div class="cv-sec-title">Projects</div>
+            <div class="cv-sec-body">
+                {{ range . }}
+                <div class="cv-item">
+                    <div class="cv-item-row">
+                        <div class="cv-item-left">
+                            <div class="cv-item-title">{{ .name }}</div>
+                        </div>
+                        <div class="cv-item-right">
+                            {{ with .timeframe }}<span class="cv-time">{{ . }}</span>{{ end }}
+                        </div>
+                    </div>
+
+                    <div class="cv-item-meta">
+                        <div class="cv-item-meta-left">{{ with .role }}{{ . }}{{ end }}</div>
+                        <div class="cv-item-meta-right">{{ with .location }}{{ . }}{{ end }}</div>
+                    </div>
+
+                    {{ with .summary }}{{ if ne . "" }}<div class="cv-item-desc">{{ . }}</div>{{ end }}{{ end }}
+
+                    {{ with .links }}
+                    <div class="cv-pub-links">
+                        {{ with .github }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}{{ end }}
+                        {{ with .demo }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">Demo</a>{{ end }}{{ end }}
+                        {{ with .paper }}{{ if ne . "" }}<a class="cv-mini" href="{{ . }}" target="_blank" rel="noopener">Paper</a>{{ end }}{{ end }}
+                    </div>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+    </section>
+</main>
+
+{{ end }}
