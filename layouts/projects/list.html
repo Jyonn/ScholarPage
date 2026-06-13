@@ -1,0 +1,58 @@
+{{ define "main" }}
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.description }}
+        <p class="page-intro">{{ . }}</p>
+        {{ end }}
+        {{ with .Content }}
+        <div class="page-intro prose">{{ . }}</div>
+        {{ end }}
+    </div>
+</section>
+
+{{ $projects := .RegularPages.ByDate.Reverse }}
+{{ if gt (len $projects) 0 }}
+<div class="entry-list">
+    {{ range $projects }}
+    {{ $project := . }}
+    <article class="entry-card entry-card--project{{ if $project.Params.cover }} entry-card--has-cover{{ end }}">
+        {{ with $project.Params.cover }}
+        {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+        <a class="entry-cover" href="{{ $project.RelPermalink }}">
+            <img src="{{ $src }}" alt="{{ $project.Title }}">
+        </a>
+        {{ end }}
+
+        <div class="entry-body">
+            <div class="entry-meta">
+                {{ with $project.Params.status }}<span class="entry-pill">{{ . }}</span>{{ end }}
+                {{ with $project.Params.role }}<span>{{ . }}</span>{{ end }}
+                {{ with $project.Params.year }}<span>{{ . }}</span>{{ end }}
+                <time datetime="{{ $project.Date.Format "2006-01-02" }}">{{ $project.Date.Format "Jan 2, 2006" }}</time>
+            </div>
+            <h2 class="entry-title">
+                <a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a>
+            </h2>
+            {{ with (or $project.Params.summary $project.Summary) }}
+            <p class="entry-summary">{{ . }}</p>
+            {{ end }}
+            {{ with $project.Params.stack }}
+            <div class="entry-tags">
+                {{ range . }}
+                <span class="entry-tag">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+            {{ partial "entry-links.html" $project }}
+        </div>
+    </article>
+    {{ end }}
+</div>
+{{ else }}
+<div class="block">
+    <div class="block-kicker">Projects</div>
+    <div class="block-body">No projects yet. Add markdown files under <code>content/projects/</code>.</div>
+</div>
+{{ end }}
+{{ end }}

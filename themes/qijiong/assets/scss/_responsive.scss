@@ -1,0 +1,90 @@
+/* =========================================================
+   Responsive — Mobile Nav + Smaller Calendar/News + CV
+========================================================= */
+
+@media (max-width: 900px){
+  .signature{ max-width: 62%; }
+
+  /* show burger */
+  .nav-burger{ display: inline-flex; }
+
+  /* hide inline nav */
+  .nav{ display: none; }
+
+  /* overlay: click outside to close */
+  .nav-toggle:checked ~ .nav-overlay{
+    display:block;
+    position: fixed;
+    left: var(--frame);
+    right: var(--frame);
+    top: calc(var(--frame) + var(--topbarH));
+    bottom: var(--frame);
+    background: transparent;
+    z-index: 40;
+  }
+
+  /* menu panel */
+  .nav-toggle:checked ~ .nav{
+    display:flex;
+    position: fixed;
+    left: var(--frame);
+    right: var(--frame);
+    top: calc(var(--frame) + var(--topbarH));
+
+    background: var(--paper);
+    z-index: 50;
+
+    border-bottom: 2px solid var(--accent);
+    padding: 18px var(--pad);
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .nav-item{
+    font-size: 14px;
+    padding: 6px 0;
+  }
+
+  /* calendar cell sizes */
+  .cal-grid{ grid-auto-rows: 74px; }
+  .day-timeline{ grid-template-columns: 62px 1fr; }
+  .evt{ left: 8px; right: 8px; }
+
+  /* news */
+  .news-item{
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 720px){
+  .page{ width: 100%; }
+  .cv-name{ font-size: 34px; }
+  .seg-track{ width: 160px; }
+  .pubs-count{ margin-left: 0; }
+  .hero{
+    min-height: calc(100vh - var(--topbarH));
+    --hero-pad: clamp(36px, 10vh, 80px);
+    --hero-gap: clamp(24px, 12vh, 72px);
+    --hero-desc-max: clamp(160px, 32vh, 280px);
+    padding: var(--hero-pad) 0 var(--hero-pad);
+    align-items: flex-start;
+  }
+  .hero-left{
+    min-height: calc(100vh - var(--topbarH) - (var(--hero-pad) * 2));
+  }
+  .hero-title{
+    margin: 20px 0 0;
+  }
+  .hero-intro-wrap{
+    margin-top: var(--hero-gap);
+    margin-bottom: var(--hero-pad);
+    max-height: var(--hero-desc-max);
+  }
+  .calendar-hint{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

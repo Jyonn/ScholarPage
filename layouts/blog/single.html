@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article class="entry entry--single">
+    <header class="entry-hero">
+        <div class="entry-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span>{{ .ReadingTime }} min read</span>
+            {{ with .Params.series }}<span>Series: {{ . }}</span>{{ end }}
+        </div>
+        <h1 class="entry-title">{{ .Title }}</h1>
+        {{ with .Params.summary }}
+        <p class="entry-summary">{{ . }}</p>
+        {{ end }}
+
+        {{ with .Params.tags }}
+        <div class="entry-tags">
+            {{ range . }}
+            <span class="entry-tag">{{ . }}</span>
+            {{ end }}
+        </div>
+        {{ end }}
+
+        {{ with .Params.cover }}
+        {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+        <figure class="entry-cover">
+            <img src="{{ $src }}" alt="{{ $.Title }}">
+        </figure>
+        {{ end }}
+    </header>
+
+    <div class="prose">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}

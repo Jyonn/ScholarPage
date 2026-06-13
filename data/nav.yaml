@@ -18,6 +18,10 @@ menu:
     label: "Projects"
     url: "/projects/"
 
+  - key: calendar
+    label: "Calendar"
+    url: "/calendar/"
+
   - key: resume
     label: "Resume"
     url: "/resume/"

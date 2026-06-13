@@ -1,0 +1,37 @@
+{{ define "main" }}
+<article class="entry entry--single">
+    <header class="entry-hero">
+        <div class="entry-meta">
+            {{ with .Params.status }}<span class="entry-pill">{{ . }}</span>{{ end }}
+            {{ with .Params.role }}<span>{{ . }}</span>{{ end }}
+            {{ with .Params.year }}<span>{{ . }}</span>{{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </div>
+        <h1 class="entry-title">{{ .Title }}</h1>
+        {{ with .Params.summary }}
+        <p class="entry-summary">{{ . }}</p>
+        {{ end }}
+
+        {{ with .Params.stack }}
+        <div class="entry-tags">
+            {{ range . }}
+            <span class="entry-tag">{{ . }}</span>
+            {{ end }}
+        </div>
+        {{ end }}
+
+        {{ partial "entry-links.html" . }}
+
+        {{ with .Params.cover }}
+        {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+        <figure class="entry-cover">
+            <img src="{{ $src }}" alt="{{ $.Title }}">
+        </figure>
+        {{ end }}
+    </header>
+
+    <div class="prose">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}

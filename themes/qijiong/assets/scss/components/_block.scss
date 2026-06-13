@@ -1,0 +1,10 @@
+/* Generic block */
+.block{ border-top: 2px solid #000; padding-top: 12px; }
+.block-kicker{
+  color: var(--accent);
+  font-weight: 900;
+  letter-spacing: .12em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.block-body{ margin-top: 8px; color: var(--muted); line-height: 1.65; }

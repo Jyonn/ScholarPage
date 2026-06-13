@@ -1,0 +1,55 @@
+{{ define "main" }}
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.description }}
+        <p class="page-intro">{{ . }}</p>
+        {{ end }}
+        {{ with .Content }}
+        <div class="page-intro prose">{{ . }}</div>
+        {{ end }}
+    </div>
+</section>
+
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ if gt (len $posts) 0 }}
+<div class="entry-list">
+    {{ range $posts }}
+    {{ $post := . }}
+    <article class="entry-card{{ if $post.Params.cover }} entry-card--has-cover{{ end }}">
+        {{ with $post.Params.cover }}
+        {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+        <a class="entry-cover" href="{{ $post.RelPermalink }}">
+            <img src="{{ $src }}" alt="{{ $post.Title }}">
+        </a>
+        {{ end }}
+
+        <div class="entry-body">
+            <div class="entry-meta">
+                <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+                <span>{{ $post.ReadingTime }} min read</span>
+            </div>
+            <h2 class="entry-title">
+                <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+            </h2>
+            {{ with (or $post.Params.summary $post.Summary) }}
+            <p class="entry-summary">{{ . }}</p>
+            {{ end }}
+            {{ with $post.Params.tags }}
+            <div class="entry-tags">
+                {{ range . }}
+                <span class="entry-tag">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </article>
+    {{ end }}
+</div>
+{{ else }}
+<div class="block">
+    <div class="block-kicker">Blog</div>
+    <div class="block-body">No posts yet. Add markdown files under <code>content/blog/</code>.</div>
+</div>
+{{ end }}
+{{ end }}

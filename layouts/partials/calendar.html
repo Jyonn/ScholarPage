@@ -1,0 +1,70 @@
+{{ $ := .ctx }}
+{{ $sec := .sec }}
+
+<!-- Calendar UI -->
+<div
+    class="cal"
+    data-week-start="{{ or $sec.week_start "mon" }}"
+    data-api="{{ $sec.api }}"
+    data-home-tz="{{ or $sec.home_tz "Asia/Shanghai" }}"
+    data-slot-minutes="{{ or $sec.slot_minutes 30 }}"
+    data-buffer-minutes="{{ or $sec.buffer_minutes 90 }}"
+    data-default-start="{{ or $sec.default_window.start "08:00" }}"
+    data-default-end="{{ or $sec.default_window.end "20:00" }}"
+>
+    <div class="cal-head">
+        <button class="cal-nav" type="button" data-action="prev" aria-label="Previous month">←</button>
+
+        <div class="cal-titlewrap">
+            <div class="cal-title" aria-live="polite"></div>
+            <button class="tz-btn" type="button" hidden></button>
+        </div>
+
+        <button class="cal-nav" type="button" data-action="next" aria-label="Next month">→</button>
+    </div>
+
+    <div class="cal-dow" aria-hidden="true"></div>
+    <div class="cal-grid" role="grid" aria-label="Calendar month grid"></div>
+
+    <!-- Day Panel (inline expand) -->
+    <div class="day-panel" hidden>
+        <div class="day-panel-head">
+            <div class="day-panel-title"></div>
+
+            <div class="day-panel-actions">
+                <button class="day-mode" type="button" data-mode="fit">Fit</button>
+                <button class="day-mode" type="button" data-mode="full">Full day</button>
+                <button class="day-panel-close" type="button" aria-label="Close day panel">×</button>
+            </div>
+        </div>
+
+        <div class="day-summary"></div>
+
+        <div class="day-news" hidden>
+            <div class="day-news-title">News</div>
+            <div class="day-news-list"></div>
+        </div>
+
+        <!-- Event details (方案A) -->
+        <div class="evt-details" hidden>
+            <div class="evt-details-head">
+                <div class="evt-details-title"></div>
+                <button class="evt-details-close" type="button" aria-label="Close event details">×</button>
+            </div>
+            <div class="evt-details-meta"></div>
+            <div class="evt-details-desc"></div>
+            <div class="evt-details-links"></div>
+        </div>
+
+        <div class="day-timeline">
+            <div class="day-timecol" aria-hidden="true"></div>
+
+            <div class="day-track">
+                <div class="day-gridlines" aria-hidden="true"></div>
+                <div class="day-events"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ "js/calendar.js" | relURL }}" defer></script>

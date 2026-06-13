@@ -1,87 +1,131 @@
 {{ $ := .ctx }}
 {{ $sec := .sec }}
 
-<section class="section" id="sec-{{ $sec.key }}">
+<section class="section{{ if $.IsHome }} snap-section{{ end }}" id="sec-{{ $sec.key }}">
+    {{ if eq $sec.key "news" }}
+    <div class="section-head section-head--split">
+        <h2 class="section-title">{{ $sec.title }}</h2>
+        <a class="entry-link" href="/calendar/">Open Calendar</a>
+    </div>
+    {{ else }}
     <div class="section-head">
         <h2 class="section-title">{{ $sec.title }}</h2>
     </div>
+    {{ end }}
 
     {{ if eq $sec.key "news" }}
-    {{ $news := $.Site.Data.news.items }}
-    <div class="news">
-        {{ range first $sec.limit $news }}
-        <div class="news-item">
-            <div class="news-date">{{ .date }}</div>
-            <div class="news-text">
-                <a class="news-link" href="{{ .link }}">{{ .title }}</a>
-            </div>
-        </div>
-        {{ end }}
+    <div class="news" data-news-list data-limit="{{ $sec.limit }}"></div>
+    <div class="news-empty" hidden>
+        <div class="block-body">No news yet.</div>
     </div>
+    <script src="{{ "js/calendar.js" | relURL }}" defer></script>
 
     {{ else if eq $sec.key "calendar" }}
-    <!-- Calendar UI -->
-    <div
-            class="cal"
-            data-week-start="{{ or $sec.week_start "mon" }}"
-    data-api="{{ $sec.api }}"
-    data-home-tz="{{ or $sec.home_tz "Asia/Shanghai" }}"
-    data-slot-minutes="{{ or $sec.slot_minutes 30 }}"
-    data-buffer-minutes="{{ or $sec.buffer_minutes 90 }}"
-    data-default-start="{{ or $sec.default_window.start "08:00" }}"
-    data-default-end="{{ or $sec.default_window.end "20:00" }}"
-    >
-    <div class="cal-head">
-        <button class="cal-nav" type="button" data-action="prev" aria-label="Previous month">←</button>
+    {{ partial "calendar.html" (dict "ctx" $ "sec" $sec) }}
 
-        <div class="cal-titlewrap">
-            <div class="cal-title" aria-live="polite"></div>
-            <button class="tz-btn" type="button" hidden></button>
-        </div>
+    {{ else if eq $sec.key "featured_blog" }}
+    {{ $items := where $.Site.RegularPages "Section" $sec.collection }}
+    {{ with $sec.filter }}
+    {{ if .featured }}
+    {{ $items = where $items "Params.featured" true }}
+    {{ end }}
+    {{ end }}
+    {{ $items = $items.ByDate.Reverse }}
+    {{ if gt (len $items) 0 }}
+    <div class="entry-list">
+        {{ range first $sec.limit $items }}
+        {{ $post := . }}
+        <article class="entry-card{{ if $post.Params.cover }} entry-card--has-cover{{ end }}">
+            {{ with $post.Params.cover }}
+            {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+            <a class="entry-cover" href="{{ $post.RelPermalink }}">
+                <img src="{{ $src }}" alt="{{ $post.Title }}">
+            </a>
+            {{ end }}
 
-        <button class="cal-nav" type="button" data-action="next" aria-label="Next month">→</button>
-    </div>
-
-    <div class="cal-dow" aria-hidden="true"></div>
-    <div class="cal-grid" role="grid" aria-label="Calendar month grid"></div>
-
-    <!-- Day Panel (inline expand) -->
-    <div class="day-panel" hidden>
-        <div class="day-panel-head">
-            <div class="day-panel-title"></div>
-
-            <div class="day-panel-actions">
-                <button class="day-mode" type="button" data-mode="fit">Fit</button>
-                <button class="day-mode" type="button" data-mode="full">Full day</button>
-                <button class="day-panel-close" type="button" aria-label="Close day panel">×</button>
+            <div class="entry-body">
+                <div class="entry-meta">
+                    <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+                    <span>{{ $post.ReadingTime }} min read</span>
+                </div>
+                <h3 class="entry-title">
+                    <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+                </h3>
+                {{ with (or $post.Params.summary $post.Summary) }}
+                <p class="entry-summary">{{ . }}</p>
+                {{ end }}
+                {{ with $post.Params.tags }}
+                <div class="entry-tags">
+                    {{ range . }}
+                    <span class="entry-tag">{{ . }}</span>
+                    {{ end }}
+                </div>
+                {{ end }}
             </div>
-        </div>
-
-        <div class="day-summary"></div>
-
-        <!-- Event details (方案A) -->
-        <div class="evt-details" hidden>
-            <div class="evt-details-head">
-                <div class="evt-details-title"></div>
-                <button class="evt-details-close" type="button" aria-label="Close event details">×</button>
-            </div>
-            <div class="evt-details-meta"></div>
-            <div class="evt-details-desc"></div>
-            <div class="evt-details-links"></div>
-        </div>
-
-        <div class="day-timeline">
-            <div class="day-timecol" aria-hidden="true"></div>
-
-            <div class="day-track">
-                <div class="day-gridlines" aria-hidden="true"></div>
-                <div class="day-events"></div>
-            </div>
-        </div>
+        </article>
+        {{ end }}
     </div>
+    {{ else }}
+    <div class="block">
+        <div class="block-kicker">Blog</div>
+        <div class="block-body">No featured posts yet. Add <code>featured: true</code> in <code>content/blog/</code>.</div>
     </div>
+    {{ end }}
 
-    <script src="{{ "js/calendar.js" | relURL }}" defer></script>
+    {{ else if eq $sec.key "featured_projects" }}
+    {{ $items := where $.Site.RegularPages "Section" $sec.collection }}
+    {{ with $sec.filter }}
+    {{ if .featured }}
+    {{ $items = where $items "Params.featured" true }}
+    {{ end }}
+    {{ end }}
+    {{ $items = $items.ByDate.Reverse }}
+    {{ if gt (len $items) 0 }}
+    <div class="entry-list">
+        {{ range first $sec.limit $items }}
+        {{ $project := . }}
+        <article class="entry-card entry-card--project{{ if $project.Params.cover }} entry-card--has-cover{{ end }}">
+            {{ with $project.Params.cover }}
+            {{ $src := cond (hasPrefix . "http") . (. | relURL) }}
+            <a class="entry-cover" href="{{ $project.RelPermalink }}">
+                <img src="{{ $src }}" alt="{{ $project.Title }}">
+            </a>
+            {{ end }}
+
+            <div class="entry-body">
+                <div class="entry-meta">
+                    {{ with $project.Params.status }}<span class="entry-pill">{{ . }}</span>{{ end }}
+                    {{ with $project.Params.role }}<span>{{ . }}</span>{{ end }}
+                    {{ with $project.Params.year }}
+                    <span>{{ . }}</span>
+                    {{ else }}
+                    <span>{{ $project.Date.Format "2006" }}</span>
+                    {{ end }}
+                </div>
+                <h3 class="entry-title">
+                    <a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a>
+                </h3>
+                {{ with (or $project.Params.summary $project.Summary) }}
+                <p class="entry-summary">{{ . }}</p>
+                {{ end }}
+                {{ with $project.Params.stack }}
+                <div class="entry-tags">
+                    {{ range . }}
+                    <span class="entry-tag">{{ . }}</span>
+                    {{ end }}
+                </div>
+                {{ end }}
+                {{ partial "entry-links.html" $project }}
+            </div>
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <div class="block">
+        <div class="block-kicker">Projects</div>
+        <div class="block-body">No featured projects yet. Add <code>featured: true</code> in <code>content/projects/</code>.</div>
+    </div>
+    {{ end }}
 
     {{ else }}
     <div class="block">

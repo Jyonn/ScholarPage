@@ -1,0 +1,9 @@
+title: "Calendar"
+api: "/api/calendar/public"
+week_start: "mon"
+home_tz: "Asia/Shanghai"
+slot_minutes: 30
+buffer_minutes: 90
+default_window:
+  start: "08:00"
+  end: "20:00"

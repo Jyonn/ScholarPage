@@ -4,10 +4,10 @@
     {{ partial "head.html" . }}
 </head>
 
-<body>
+<body class="{{ if .IsHome }}is-home{{ end }}">
 <!-- Fixed viewport frame: border fixed, content scrolls inside -->
 <div class="frame" id="frame">
-    <div class="frame-scroll">
+    <div class="frame-scroll{{ if .IsHome }} is-home{{ end }}">
         {{ partial "header.html" . }}
         <main class="page">
             {{ block "main" . }}{{ end }}
@@ -15,5 +15,9 @@
         {{ partial "footer.html" . }}
     </div>
 </div>
+<script src="{{ "js/prose-fold.js" | relURL }}" defer></script>
+{{ if .IsHome }}
+<script src="{{ "js/hero-layout.js" | relURL }}" defer></script>
+{{ end }}
 </body>
 </html>

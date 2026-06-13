@@ -1,0 +1,9 @@
+{{ with .Params.links }}
+<div class="entry-links">
+    {{ with .demo }}<a class="entry-link" href="{{ . }}" target="_blank" rel="noopener">Demo</a>{{ end }}
+    {{ with .repo }}<a class="entry-link" href="{{ . }}" target="_blank" rel="noopener">Repo</a>{{ end }}
+    {{ with .paper }}<a class="entry-link" href="{{ . }}" target="_blank" rel="noopener">Paper</a>{{ end }}
+    {{ with .slides }}<a class="entry-link" href="{{ . }}" target="_blank" rel="noopener">Slides</a>{{ end }}
+    {{ with .website }}<a class="entry-link" href="{{ . }}" target="_blank" rel="noopener">Website</a>{{ end }}
+</div>
+{{ end }}

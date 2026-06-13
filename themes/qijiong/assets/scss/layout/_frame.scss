@@ -1,0 +1,46 @@
+/* Fixed frame: 100vw x 100vh
+   Border fixed; inner scroll */
+.frame{
+  position: fixed;
+  inset: 0;
+  border: var(--frame) solid var(--accent);
+  background: var(--paper);
+  overflow: hidden; /* prevent body scroll */
+}
+
+.frame-scroll{
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  scroll-behavior: smooth;
+
+  /* hide scrollbar but keep scroll */
+  -ms-overflow-style: none;      /* IE/old Edge */
+  scrollbar-width: none;         /* Firefox */
+}
+.frame-scroll::-webkit-scrollbar{
+  width: 0;
+  height: 0;
+}
+
+.frame-scroll.is-home{
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: calc(var(--topbarH) + var(--frame));
+}
+
+.snap-section{
+  scroll-snap-align: start;
+  min-height: calc(100vh - var(--topbarH));
+}
+
+.snap-section.section{
+  padding: 32px 0;
+}
+
+/* Page content width */
+.page{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) var(--pad);
+}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $cal := site.Data.calendar }}
+{{ $title := or $cal.title .Title }}
+
+<section class="section" id="sec-calendar">
+    <div class="section-head">
+        <h1 class="section-title">{{ $title }}</h1>
+    </div>
+
+    {{ partial "calendar.html" (dict "ctx" . "sec" $cal) }}
+</section>
+{{ end }}

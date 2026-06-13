@@ -60,7 +60,7 @@
             const k = norm(rawValue);
             if (map[k]) return map[k];
         }
-        return rawValue; // keep original casing
+        return rawValue;
     }
 
     function allowValue(facetName, rawValue) {
@@ -149,24 +149,19 @@
     function matchFacet(it, facetName, selectedSet) {
         if (!selectedSet || selectedSet.size === 0) return true;
         const vals = new Set(splitPipeRaw(it.dataset[facetName] || "").map(norm));
-        for (const s of selectedSet) {
-            if (vals.has(s)) return true; // OR within facet
-        }
+        for (const s of selectedSet) if (vals.has(s)) return true;
         return false;
     }
 
-    // Selected / All toggle
     function matchSelected(it) {
         if (!selectedOnlyEl) return true;
-        if (!selectedOnlyEl.checked) return true; // All
-        return norm(it.dataset.selected) === "true"; // Selected only
+        if (!selectedOnlyEl.checked) return true;
+        return norm(it.dataset.selected) === "true";
     }
 
-    // First / All toggle
-    // data-first is precomputed in template (true/false); JS just uses it
     function matchFirst(it) {
         if (!firstOnlyEl) return true;
-        if (!firstOnlyEl.checked) return true; // All
+        if (!firstOnlyEl.checked) return true;
         return norm(it.dataset.first) === "true";
     }
 
@@ -195,7 +190,6 @@
 
     function hasActiveFilters() {
         const q = norm(searchEl.value);
-
         const selectedIsAll = selectedOnlyEl && !selectedOnlyEl.checked;
         const firstIsFirst = firstOnlyEl && firstOnlyEl.checked;
 
@@ -207,6 +201,12 @@
         return !!anyChecked;
     }
 
+    function updateLastVisibleBorder() {
+        items.forEach((it) => it.classList.remove("is-last-visible"));
+        const visible = items.filter((it) => !it.classList.contains("is-hidden"));
+        if (visible.length > 0) visible[visible.length - 1].classList.add("is-last-visible");
+    }
+
     function apply() {
         const q = norm(searchEl.value);
 
@@ -215,7 +215,7 @@
         const selPres = getCheckedSet("presentation");
         const selTags = getCheckedSet("tags");
 
-        let visible = 0;
+        let visibleCount = 0;
         for (const it of items) {
             const ok =
                 matchSelected(it) &&
@@ -227,11 +227,12 @@
                 matchSearch(it, q);
 
             it.classList.toggle("is-hidden", !ok);
-            if (ok) visible++;
+            if (ok) visibleCount++;
         }
 
-        if (countEl) countEl.textContent = `${visible} / ${items.length}`;
+        if (countEl) countEl.textContent = `${visibleCount} / ${items.length}`;
         updateYearHeaders();
+        updateLastVisibleBorder();
 
         const active = hasActiveFilters();
         panel.classList.toggle("is-active", active);
@@ -240,7 +241,6 @@
 
     function setDefault() {
         searchEl.value = "";
-
         panel.querySelectorAll('.facet input[type="checkbox"]').forEach((cb) => (cb.checked = false));
 
         if (selectedOnlyEl) selectedOnlyEl.checked = defaultView === "selected";
@@ -258,7 +258,6 @@
     const U = collectUniverse();
     renderFacets(U);
 
-    // default collapse
     if (facetsWrap) facetsWrap.classList.add("is-collapsed");
     if (filterBtn) filterBtn.setAttribute("aria-expanded", "false");
 

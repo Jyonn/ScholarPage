@@ -3,5 +3,5 @@
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Site.Params.description }}" />
 
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{ $css := resources.Get "scss/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -1,0 +1,108 @@
+/* Topbar: flush to border, centered */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+
+  height: var(--topbarH);
+  background: var(--paper);
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 var(--pad);
+  border-bottom: 1px solid rgba(0,0,0,.18);
+}
+
+.topbar-inner{
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+/* Signature */
+.signature{
+  display:flex;
+  align-items:center;
+  height: 100%;
+
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  font-weight: 900;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 58%;
+}
+
+/* Nav wrap */
+.nav-wrap{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  position: relative;
+}
+
+/* Desktop nav */
+.nav{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-item{
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;             /* default not bold */
+  text-decoration: none;
+  letter-spacing: .02em;
+  line-height: 1;
+  padding: 2px 0;
+}
+.nav-item:hover{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nav-item.is-active{
+  font-weight: 900;             /* active bold */
+}
+
+/* Mobile toggle */
+.nav-toggle{ display:none; }
+
+/* Burger */
+.nav-burger{
+  display: none;                /* shown in mobile */
+  width: 46px;
+  height: 30px;                 /* 你说你改成 30，这里保留 */
+  border: 2px solid var(--accent);
+  background: transparent;
+  cursor: pointer;
+
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+}
+.nav-burger span{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Overlay for closing menu on mobile */
+.nav-overlay{
+  display:none;
+}

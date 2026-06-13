@@ -1,0 +1,25 @@
+/* News */
+.news{ border-top: 2px solid #000; }
+.news-item{
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,.18);
+}
+.news-date{ font-size: 12px; color: var(--muted); }
+.news-link{
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+}
+.news-link:hover{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.news-empty{
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}

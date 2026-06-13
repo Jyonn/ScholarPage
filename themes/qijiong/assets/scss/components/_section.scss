@@ -1,0 +1,16 @@
+/* Sections */
+.section{ padding: 24px 0; }
+.section-head{ margin-bottom: 10px; }
+.section-head--split{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-title{
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

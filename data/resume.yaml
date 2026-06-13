@@ -11,7 +11,7 @@ positions:
     location: "Hong Kong SAR"
     start: "Nov 2024"
     end: "present"
-    kind: "fulltime"
+    kind: "full-time"
     description: Research on efficient generative recommendation and large language models.
   - role: "Visiting Scholar"
     org: "National University of Singapore"
@@ -479,7 +479,7 @@ projects:
   - name: "Legommenders"
     role: "Lead"
     timeframe: "2024–"
-    summary: "Executable-specification benchmark for code tasks."
+    summary: "Legommenders is a content-based recommendation library designed for the era of large language models."
     links:
       github: https://github.com/Jyonn/Legommenders
       demo: ""
@@ -501,6 +501,23 @@ services:
         years: [2024, 2025]
       - name: "ACL ARR"
         years: [2024, 2025]
+      - name: "ACM MM"
+        years: [2025]
+      - name: "RecSys"
+        years: [2024]
+      - name: "TKDE"
+        years: [2023, 2024, 2025]
+      - name: "TOIS"
+        years: [2024, 2025]
+      - name: "Neurocomputing"
+        years: [2024]
+      - name: "TORS"
+        years: [2024]
+  - category: "Tutorial"
+    items:
+      - name: "Multimodal Pretraining, Adaptation, and Generation for Recommendation"
+        years: [2024]
+        note: "@KDD"
 
 
 teaching:

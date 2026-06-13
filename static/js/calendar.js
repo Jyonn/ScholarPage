@@ -11,6 +11,14 @@
             link: "https://example.com/meeting-notes"
         },
         {
+            id: "n1",
+            type: "news",
+            date: "2025-12-18",
+            start: "2025-12-19T01:00:00Z", // 09:00 in Asia/Shanghai
+            end:   "2025-12-19T02:30:00Z",
+            title: "COMP PhD Thesis Merit Award",
+        },
+        {
             id: "p2",
             title: "Office Hours",
             visibility: "public",
@@ -23,6 +31,37 @@
             visibility: "private",
             start: "2025-12-19T04:00:00Z", // 12:00 in Asia/Shanghai
             end:   "2025-12-19T05:00:00Z",
+        },
+    ];
+
+    const NEWS_EVENTS = [
+        {
+            id: "n1",
+            type: "news",
+            date: "2025-12-18",
+            title: "Launched a new personal website project",
+            link: "#",
+        },
+        {
+            id: "n2",
+            type: "news",
+            date: "2025-12-10",
+            title: "Drafted schema for Home and Nav",
+            link: "#",
+        },
+        {
+            id: "n3",
+            type: "news",
+            date: "2025-11-20",
+            title: "Preparing a submission",
+            link: "#",
+        },
+        {
+            id: "n4",
+            type: "news",
+            date: "2025-10-01",
+            title: "Joined PolyU as Postdoctoral Fellow",
+            link: "#",
         },
     ];
 
@@ -47,6 +86,10 @@
 
     const pad2 = (n) => String(n).padStart(2, "0");
     const parseISO = (iso) => new Date(iso);
+    const parseYMD = (dateStr) => {
+        const [y, m, d] = (dateStr || "").split("-").map(Number);
+        return { y, m, d };
+    };
 
     // ---------- Timezone helpers (NO libs) ----------
     // Extract YYYY-MM-DD, HH, MM in a specific IANA timezone using Intl.formatToParts
@@ -76,6 +119,13 @@
     function dateKeyInTZ(date, tz) {
         const p = partsInTZ(date, tz);
         return `${p.y}-${pad2(p.mo)}-${pad2(p.d)}`;
+    }
+
+    function dateKeyFromYMD(dateStr, tz) {
+        const { y, m, d } = parseYMD(dateStr);
+        if (!y || !m || !d) return "";
+        const anchorUTC = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+        return dateKeyInTZ(anchorUTC, tz);
     }
 
     function minutesSinceMidnightInTZ(date, tz) {
@@ -126,6 +176,7 @@
     function bucketEventsByDayTZ(events, tz) {
         const map = new Map();
         for (const e of events) {
+            if (e.type === "news") continue;
             const s = parseISO(e.start);
             const key = dateKeyInTZ(s, tz);
             if (!map.has(key)) map.set(key, []);
@@ -135,6 +186,81 @@
             arr.sort((a, b) => parseISO(a.start) - parseISO(b.start));
         }
         return map;
+    }
+
+    function collectNewsItems(displayTZ) {
+        const items = [];
+
+        for (const n of NEWS_EVENTS) {
+            const key = dateKeyFromYMD(n.date, displayTZ);
+            if (!key) continue;
+            items.push({
+                id: n.id,
+                type: "news",
+                date: n.date,
+                key,
+                title: n.title,
+                link: n.link,
+                description: n.description || "",
+            });
+        }
+
+        for (const e of MOCK_EVENTS) {
+            if (e.type !== "news") continue;
+            const key = dateKeyInTZ(parseISO(e.start), displayTZ);
+            items.push({
+                id: e.id,
+                type: "news",
+                date: key,
+                key,
+                title: e.title || "News",
+                link: e.link || "",
+                description: e.description || "",
+            });
+        }
+
+        items.sort((a, b) => (a.key < b.key ? 1 : -1));
+        return items;
+    }
+
+    function bucketNewsByDay(newsItems) {
+        const map = new Map();
+        for (const n of newsItems) {
+            if (!map.has(n.key)) map.set(n.key, []);
+            map.get(n.key).push(n);
+        }
+        return map;
+    }
+
+    function renderNewsList(newsItems) {
+        const containers = document.querySelectorAll("[data-news-list]");
+        if (!containers.length) return;
+
+        containers.forEach((container) => {
+            const limit = Number(container.getAttribute("data-limit") || "4");
+            const list = newsItems.slice(0, limit);
+            const empty = container.parentElement?.querySelector(".news-empty");
+
+            if (list.length === 0) {
+                container.innerHTML = "";
+                if (empty) empty.hidden = false;
+                return;
+            }
+
+            if (empty) empty.hidden = true;
+            container.innerHTML = list.map((item) => {
+                const title = item.title || "News";
+                const date = item.date || item.key;
+                const link = item.link || "#";
+                return `
+<div class="news-item">
+  <div class="news-date">${date}</div>
+  <div class="news-text">
+    <a class="news-link" href="${link}">${title}</a>
+  </div>
+</div>`;
+            }).join("");
+        });
     }
 
     function initCalendar(calEl) {
@@ -198,6 +324,8 @@
         let windowEndMin = 1440;
 
         let eventsByDay = bucketEventsByDayTZ(MOCK_EVENTS, displayTZ);
+        let newsItems = collectNewsItems(displayTZ);
+        let newsByDay = bucketNewsByDay(newsItems);
 
         // Show tz button only when local != home
         function updateTZButton() {
@@ -211,6 +339,9 @@
 
         function rebuildBucketsAndRerender() {
             eventsByDay = bucketEventsByDayTZ(MOCK_EVENTS, displayTZ);
+            newsItems = collectNewsItems(displayTZ);
+            newsByDay = bucketNewsByDay(newsItems);
+            renderNewsList(newsItems);
             selectedKey = null;
             selectedDayUTC = null;
             closeDetails();
@@ -329,6 +460,26 @@
 
             const raw = (eventsByDay.get(dayKey) || []);
             const dayEvents = raw.map(e => ({ ...e, _s: parseISO(e.start), _e: parseISO(e.end) }));
+            const dayNews = newsByDay.get(dayKey) || [];
+
+            const dayNewsWrap = calEl.querySelector(".day-news");
+            const dayNewsList = calEl.querySelector(".day-news-list");
+            if (dayNewsWrap && dayNewsList) {
+                if (dayNews.length === 0) {
+                    dayNewsWrap.hidden = true;
+                    dayNewsList.innerHTML = "";
+                } else {
+                    dayNewsWrap.hidden = false;
+                    dayNewsList.innerHTML = dayNews.map((n) => {
+                        const link = n.link || "#";
+                        return `
+<a class="day-news-item" href="${link}">
+  <span class="day-news-date">${n.date || n.key}</span>
+  <span class="day-news-item-title">${n.title}</span>
+</a>`;
+                    }).join("");
+                }
+            }
 
             // summary (in displayTZ)
             const busyBlocks = dayEvents.length;
@@ -421,6 +572,7 @@
                 const dayEvents = eventsByDay.get(key) || [];
                 const hasPublic = dayEvents.some(e => e.visibility === "public");
                 const hasPrivate = dayEvents.some(e => e.visibility === "private");
+                const hasNews = (newsByDay.get(key) || []).length > 0;
 
                 const cell = document.createElement("div");
                 cell.className = "cal-cell" + (isOut ? " is-out" : "") + (isToday ? " is-today" : "");
@@ -428,7 +580,7 @@
 
                 cell.innerHTML = `<div class="cal-date">${cp.d}</div>`;
 
-                if (hasPublic || hasPrivate) {
+                if (hasPublic || hasPrivate || hasNews) {
                     const dots = document.createElement("div");
                     dots.className = "cal-dots";
                     if (hasPublic) {
@@ -439,6 +591,11 @@
                     if (hasPrivate) {
                         const dot = document.createElement("span");
                         dot.className = "cal-dot private";
+                        dots.appendChild(dot);
+                    }
+                    if (hasNews) {
+                        const dot = document.createElement("span");
+                        dot.className = "cal-dot news";
                         dots.appendChild(dot);
                     }
                     cell.appendChild(dots);
@@ -501,6 +658,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+        const newsItems = collectNewsItems(Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Shanghai");
+        renderNewsList(newsItems);
         const cal = document.querySelector(".cal");
         if (!cal) return;
         initCalendar(cal);

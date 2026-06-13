@@ -1,0 +1,14 @@
+:root{
+  --bg:#e9e9ea;
+  --paper:#ffffff;
+  --fg:#0f0f10;
+  --muted:#6b6f76;
+  --muted2: rgba(15,15,16,.45);
+  --accent:#6a2cff;
+
+  --frame: 14px;                 /* 紫色边框粗度 */
+  --pad: clamp(14px, 3.2vw, 40px);
+  --max: 1080px;
+
+  --topbarH: 64px;               /* 你已经改成 64，这里保留 */
+}

@@ -6,8 +6,8 @@ hero:
   avatar: "/images/avatar.jpg"
 
   intro: >
-    I work on recommender systems and large language models, with a focus on
-    trustworthy generation, evaluation, and long-term memory.
+    Qijiong Liu (刘奇煚, Jyonn) is currently a postdoctoral fellow at The Hong Kong Polytechnic University. He received his Ph.D. degree from The Hong Kong Polytechnic University under the supervision of Prof. Xiao-Ming Wu. During his Ph.D. studies, he was also a visiting scholar at the National University of Singapore, supervised by Prof. Min-Yen Kan. He obtained his B.Eng. and M.Eng. degrees from the School of Computer Science and Technology at Zhejiang University in 2018 and 2021, respectively.
+    hDuring his internships at Huawei, he worked on research projects related to recommender systems and information retrieval. Specifically, he served as a research intern at Huawei Noah’s Ark Lab (Shenzhen) in 2020 and at Huawei Terminal Business Group (Nanjing) in 2022, under the mentorship of Jieming Zhu and Li Jiang, respectively. In addition, he completed a one-year internship in San Jose as part of the Cisco International Internship Program (CIIP), directed by Debo Dutta.
 
 sections:
   - key: news
@@ -15,17 +15,6 @@ sections:
     source: "data/news.yaml"
     limit: 4
     style: "compact"        # compact | list | card
-
-  - key: calendar
-    title: "Calendar"
-    api: "/api/calendar/public"
-    week_start: "mon"
-    home_tz: "Asia/Shanghai"
-    slot_minutes: 30
-    buffer_minutes: 90
-    default_window:
-      start: "08:00"
-      end: "20:00"
 
   - key: featured_blog
     title: "Featured Writing"

@@ -1,0 +1,10 @@
+/* Footer (not flush to border) */
+.footer{ padding: 22px 0 10px; }
+.footer-inner{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  border-top: 1px solid rgba(0,0,0,.18);
+  padding-top: 12px;
+}
+.muted{ color: var(--muted); font-size: 12px; }
